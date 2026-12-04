@@ -71,6 +71,18 @@ LECTURES = [
             "himself and moved his quarrel to the fourth lecture."
         ),
     },
+    {
+        "slug": "appendix-b",
+        "file": "2026-12-04-appendix-b.md",
+        "subtitle": "Lecture II: the step in *89.16, and two words for one judgment",
+        "description": (
+            "Appendix B of Principia's second edition tried to show that integers of "
+            "every order above 5 are those of order 5. Its main lemma, *89.16, applies "
+            "induction at an order it does not license. In print I called the proof "
+            "'certainly not conclusive'; to Russell privately, 'invalid'. Neither "
+            "claims the theorem false."
+        ),
+    },
 ]
 
 INTRO = (
