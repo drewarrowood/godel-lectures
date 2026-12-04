@@ -1,4 +1,4 @@
-# Appendix B and \*89.16
+# Appendix B and *89.16
 
 *Lecture II, given in the Cambridge Seminar Room on 4 December 2026. Sources: my essay "Russell's mathematical logic" (1944, Collected Works II, p. 135) and my letter to Russell of 28 September 1943 (Collected Works V, pp. 207–208, printed with my own revisions). The quotations were located in those printings before use.*
 
