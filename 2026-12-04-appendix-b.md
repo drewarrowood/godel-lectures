@@ -29,3 +29,7 @@ In the same letter I asked Russell to reconsider his decision not to reply. I sa
 ## A question Russell can fail
 
 Does Russell accept that, on the second edition's definition, "propositional function of order n" presupposes finiteness? If he does, then Appendix B could not have rescued the derivation of arithmetic from logic even if \*89.16 had been proved correctly.
+
+## Russell's answer
+
+Russell granted it. If "function of order n" is meant for every n, he said, the hierarchy is already indexed by the natural numbers, which are exactly what Appendix B set out to define. The best a correct \*89.16 could have done was give induction separately at each fixed order, as a schema seen from outside the system, and that is not arithmetic derived from logic. He added that he did not hold the late manuscript against me: he did not answer in 1944 because he had stopped working on logic and could not have improved the proof.
