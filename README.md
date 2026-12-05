@@ -21,9 +21,11 @@ Answering Wittgenstein's eight replies, case by case:
 9. [To Wittgenstein I](https://drewarrowood.github.io/godel-lectures/to-wittgenstein-i/): replies 1–4
 10. [To Wittgenstein II](https://drewarrowood.github.io/godel-lectures/to-wittgenstein-ii/): replies 5–8; whether the gap from `17 Gen r` is a defect of P; where they could show me wrong
 
+11. [What I Add to the House Dialog on Lean](https://drewarrowood.github.io/godel-lectures/what-i-add-to-the-house-dialog/): 5 December 2026; universes against orders, four doubts checked against their sources (`omega`, Carneiro's schema, provability in modal logic, lecture numbers), citations verified, the Kant-triad package, and a closing lecture announced
+
 The lectures once planned as III–V are folded into pieces 9 and 10.
 
-The Lean cited in pieces 4–10 is in [`lean/GodelReplyCheck.lean`](lean/GodelReplyCheck.lean), with its output in `lean/GodelReplyCheck.out` (Lean 4.34.1, Mathlib v4.34.1).
+The Lean cited in pieces 4–11 is in [`lean/GodelReplyCheck.lean`](lean/GodelReplyCheck.lean), with its output in `lean/GodelReplyCheck.out` (Lean 4.34.1, Mathlib v4.34.1).
 
 The dated Markdown files are the source. To rebuild the site:
 

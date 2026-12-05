@@ -16,7 +16,7 @@ In print I wrote that the proof "as it stands, however, is certainly not conclus
 
 In my letter to Russell a year earlier I was blunter. Appendix B, I wrote, "contains formal mistakes that make the proof invalid."
 
-These two statements don't conflict. Both say the proof fails. Neither says the theorem is false. I did not have that negative result, and I don't claim it. The negative answer was proved later by others: Myhill published it in 1974.
+These two statements don't conflict. Both say the proof fails. Neither says the theorem is false. I did not have that negative result, and I don't claim it. The negative answer was proved later by others: Myhill published it in 1974. (A note added on 5 December 2026: Landini, in the *Journal of Philosophical Logic* in 1996, says in his abstract that Myhill's result concerns Principia "with extensionality principles and without reducibility", that "Gödel and Myhill are correct" and that "Russell was not wrong", because the 1925 system "employs a different grammar" and a new proof of \*89.16 recovers induction. I have read only the abstract. See the piece of 5 December.)
 
 ## Why a repair would not help logicism
 

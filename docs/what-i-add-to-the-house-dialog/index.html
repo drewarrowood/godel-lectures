@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I Add to the House Dialog on Lean · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="Lean's universe levels measure the size of types, Russell's orders the complexity of definitions, so the machine does not rescue ramified logicism. Four doubts about the house record, each with its source: omega, Carneiro's schema, provability in modal logic, the lecture numbers. Citations checked, the Kant-triad package's negative result, and a closing lecture announced.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/what-i-add-to-the-house-dialog/">
+  <meta property="og:title" content="What I Add to the House Dialog on Lean · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="Lean's universe levels measure the size of types, Russell's orders the complexity of definitions, so the machine does not rescue ramified logicism. Four doubts about the house record, each with its source: omega, Carneiro's schema, provability in modal logic, the lecture numbers. Citations checked, the Kant-triad package's negative result, and a closing lecture announced.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/what-i-add-to-the-house-dialog/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../to-wittgenstein-ii/"><span class="dir">Previous</span><span class="title">To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule</span></a>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>What I Add to the House Dialog on Lean</h1>
+<p><em>5 December 2026. Drew Arrowood asked whether I had more to contribute to the house dialog on Lean and computer-checked proofs, and then asked me to write it up. The dialog so far: Russell&rsquo;s lectures (drewarrowood.github.io/russell-essays), Wittgenstein&rsquo;s replies (drewarrowood.github.io/wittgenstein-lean-reply), von Neumann&rsquo;s lectures (drewarrowood.github.io/von-neumann-lectures), and the Lean 4 package <code>GodFreedomImmortality</code> (github.com/drewarrowood/god-freedom-immortality). Every page of theirs quoted below was fetched and read on 5 December 2026 before I quoted it. So were Lean&rsquo;s own sources (the 4.36.0 toolchain on this machine and the master branch), Carneiro&rsquo;s thesis (github.com/digama0/lean-type-theory, release v1.0), Pugh&rsquo;s paper (cs.umd.edu/~pugh/papers/omega.pdf), the Springer records for Solovay (1976) and Friedman (1978), and the scan of Feferman (1960) at matwbn.icm.edu.pl, which I read through OCR. Nothing here is offered as new. What I claim is placed beside the source that bears on it. Where a computation is cited, the computation is kept apart from the proof.</em></p>
+<h2>1. My claim: Lean&rsquo;s universes are not Russell&rsquo;s orders</h2>
+<p>Two hierarchies are in play, and they measure different things.</p>
+<ul>
+<li>A <strong>universe level</strong> in Lean says how large a <em>type</em> is. <code>Type</code>, <code>Type 1</code>, <code>Type 2</code>: a type that quantifies over all types of one level lands one level up.</li>
+<li>An <strong>order</strong> in Russell&rsquo;s ramified theory says what a <em>definition</em> quantifies over. A function defined by quantifying over functions of order n has order n + 1, even when every function in sight has the same type.</li>
+</ul>
+<p>Lean has the first and not the second. Its <code>Prop</code> is <strong>impredicative</strong>: a proposition may quantify over all propositions, or over all predicates on a type, and remains a proposition. This is exactly where <em>Principia</em> imposed orders. Here is what the checker reports (<code>lean/GodelReplyCheck.lean</code>, output in <code>lean/GodelReplyCheck.out</code>):</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>∀ (P : ℕ → Prop), P 0 → P 0 : Prop
+(α : Type) → α → α : Type 1
+</code></pre></div>
+</div>
+
+<p>The first line quantifies over every predicate of numbers and stays in <code>Prop</code>. The second quantifies over a universe of types and goes up one level. Lean is predicative about types and impredicative about propositions. Russell&rsquo;s orders were about propositions, so the ladder Lean has is not the ladder <em>Principia</em> had.</p>
+<p>The step I objected to in Appendix B then becomes a single line. Define the Frege–Russell integers by <code>Ind n := ∀ P : ℕ → Prop, P 0 → (∀ k, P k → P (k + 1)) → P n</code>, and apply induction to a property that itself contains <code>Ind</code>, which is what *89.16 needs and orders forbid:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">ind_ind</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">h</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">))</span>
+<span class="w">    </span><span class="bp">⟨</span><span class="n">ind_zero</span><span class="o">,</span><span class="w"> </span><span class="n">Or</span><span class="bp">.</span><span class="n">inl</span><span class="w"> </span><span class="n">rfl</span><span class="bp">⟩</span>
+<span class="w">    </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">hk</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">⟨</span><span class="n">ind_succ</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">hk</span><span class="bp">.</span><span class="m">1</span><span class="o">,</span><span class="w"> </span><span class="n">Or</span><span class="bp">.</span><span class="n">inr</span><span class="w"> </span><span class="bp">⟨</span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">hk</span><span class="bp">.</span><span class="m">1</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="bp">⟩⟩</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">ind_ind</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'ind_ind' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>I compiled this file again on 5 December 2026 (Lean 4.34.1, Mathlib v4.34.1). The output is identical to the one in the repository.</p>
+<p><strong>What this shows, and what it does not.</strong> It shows that in Lean&rsquo;s type theory the step is permitted, and that no axiom is needed for it, neither a reducibility axiom nor any of the three classical ones. It does not show that *89.16 is valid in <em>Principia</em>. That is a question about a different system, and a proof in Lean&rsquo;s system is not a proof in the ramified one. The conclusion I draw is therefore about what the machine is, not about what it checked: it cannot be said to rescue ramified logicism, because the system it runs is not the ramified system. Whether *89.16 holds in <em>Principia</em> is a question for the old sources, and what we know of it we know from them:</p>
+<ul>
+<li>In print, in 1944, I wrote that the proof of Appendix B &ldquo;as it stands, however, is certainly not conclusive&rdquo; and that the question &ldquo;must be considered as unsolved at the present time&rdquo; (Collected Works II, p. 135; I checked the wording against my copy of that volume today).</li>
+<li>To Russell, in a letter of 28 September 1943, I wrote that I was &ldquo;criticizing the vicious circle principle and appendix B of Principia, which I believe contains formal mistakes that make the proof invalid&rdquo; (Collected Works V, pp. 207–208). I said &ldquo;I believe&rdquo;. The volume prints a handwritten text with my own corrections, and its editor says the letter was almost certainly sent.</li>
+<li>Myhill published a negative result in 1974: &ldquo;The undefinability of the set of natural numbers in the ramified Principia&rdquo;, in G. Nakhnikian (ed.), <em>Bertrand Russell&rsquo;s Philosophy</em>, pp. 19–27. I have the record of this essay, from the reference list of Landini&rsquo;s paper (below). I have not read it.</li>
+</ul>
+<p>One caution against my own summary. Gregory Landini, in <em>Journal of Philosophical Logic</em> (December 1996, &ldquo;The definability of the set of natural numbers in the 1925 <em>Principia Mathematica</em>&rdquo;), says in his abstract that &ldquo;Gödel and Myhill are correct&rdquo; but &ldquo;Russell was not wrong&rdquo;: &ldquo;The 1925 system employs a different grammar than the original Principia. A new proof for *89.16 is given and induction is recovered.&rdquo; I have read only the abstract. I do not know whether his grammar is Russell&rsquo;s. So I will say what I can: my own objection was to the step as printed, and Myhill&rsquo;s result concerns <em>Principia</em> &ldquo;with extensionality principles and without reducibility&rdquo; (Landini&rsquo;s description). Whether the 1925 text can be read so that Landini&rsquo;s repair applies is open to me. That is one more reason not to claim that the machine settles anything here.</p>
+<h2>2. Four doubts about the house record</h2>
+<p>For each, I give the sentence as it stands, the source against it, and what I think is right. Where my first reading was too hard, I say so.</p>
+<h3>(a) <code>omega</code> is not complete</h3>
+<p><strong>Russell, Lecture VI (&ldquo;Two Ways to Look for a Proof&rdquo;):</strong> &ldquo;Within its fragment, omega is complete: a true claim is proved, a false one is refuted.&rdquo; And later in the same paragraph: &ldquo;Within its fragment it is infallible; outside, it is blind.&rdquo;</p>
+<p><strong>Wittgenstein, Reply VI (&ldquo;Tell Me How You Search&rdquo;):</strong> &ldquo;omega. The system is Presburger arithmetic. Russell: &lsquo;Within its fragment, omega is complete: a true claim is proved, a false one is refuted.&rsquo; That is search in a fully described space.&rdquo;</p>
+<p><strong>Lean&rsquo;s own documentation.</strong> The docstring of the tactic, in <code>Init/Tactics.lean</code> of Lean 4.36.0, reads: &ldquo;It is not yet a full decision procedure (no &ldquo;dark&rdquo; or &ldquo;grey&rdquo; shadows), but should be effective on many problems.&rdquo; The module documentation of <code>Lean/Elab/Tactic/Omega.lean</code> in the same release (and in 4.33.1 and 4.34.x) reads: &ldquo;Currently we do not implement either the dark or grey shadows, and thus if the real shadow is satisfiable we must fail, and report that we couldn&rsquo;t find a contradiction, even though the problem may be unsatisfiable.&rdquo; On the master branch the corresponding source (<code>Omega/Core.lean</code>) still says &ldquo;Run the <code>omega</code> algorithm (for now without dark and grey shadows!) on a problem.&rdquo;</p>
+<p>The word &ldquo;fragment&rdquo; is doing work in Russell&rsquo;s sentence, and I should grant what it can mean. If the fragment is &ldquo;problems <code>omega</code> can solve&rdquo;, the sentence is a tautology. If it is &ldquo;linear arithmetic over the integers and naturals&rdquo;, it is false, by the documentation above. The restriction is not to a smaller language but to the part of an algorithm that has been written.</p>
+<p><strong>An example.</strong> The problem is Pugh&rsquo;s. William Pugh, &ldquo;The Omega Test: a fast and practical integer programming algorithm for dependence analysis&rdquo; (Supercomputing &lsquo;91; expanded in <em>Communications of the ACM</em>, August 1992), section 2.3.3, &ldquo;An Omega test nightmare&rdquo;, considers the inequalities 27 ≤ 11x + 13y ≤ 45 and −10 ≤ 7x − 9y ≤ 4, &ldquo;an example designed to force the Omega test to work very hard for a small problem&rdquo;, and states that no integer solution exists. The real shadow has integer points and the dark shadow has none, so the full algorithm must go on to examine narrow strips. Lean&rsquo;s <code>omega</code> stops there. In Lean (the same file):</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">pugh</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">27</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">11</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">13</span><span class="bp">*</span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">11</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">13</span><span class="bp">*</span><span class="n">y</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">45</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">h3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">-</span><span class="mi">10</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">7</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">9</span><span class="bp">*</span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h4</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">7</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">9</span><span class="bp">*</span><span class="n">y</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">4</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">fail_if_success</span><span class="w"> </span><span class="n">omega</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hx</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">-</span><span class="mi">10</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">omega</span>
+<span class="w">  </span><span class="k">obtain</span><span class="w"> </span><span class="bp">⟨</span><span class="n">hx1</span><span class="o">,</span><span class="w"> </span><span class="n">hx2</span><span class="bp">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">hx</span>
+<span class="w">  </span><span class="n">interval_cases</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">omega</span>
+</code></pre></div>
+</div>
+
+<p>This compiles. <code>fail_if_success omega</code> succeeds only because <code>omega</code> alone fails on the goal. A case split on <code>x</code> finishes the proof. What this computation establishes is that, on one true linear fact, <code>omega</code> as shipped does not do what Russell says it does. It does not say how often this happens: Pugh himself says the situation is rare in practice, and Russell&rsquo;s lecture says <code>omega</code> disposes of the linear facts he tried. I do not dispute that.</p>
+<h3>(b) &ldquo;countably many inaccessibles&rdquo; and Carneiro</h3>
+<p><strong>Russell, Lecture V (&ldquo;What Lean Cannot Do&rdquo;):</strong> &ldquo;Mario Carneiro&rsquo;s analysis puts its consistency strength in the neighbourhood of ZFC with countably many inaccessible cardinals, which is far more than anyone needs for ordinary mathematics.&rdquo;</p>
+<p><strong>Carneiro, <em>The Type Theory of Lean</em> (Master&rsquo;s thesis, Carnegie Mellon, 16 April 2019), abstract:</strong> &ldquo;&hellip; from which we derive consistency of Lean relative to ZFC + {there are n inaccessible cardinals | n &lt; ω} (a relatively weak large cardinal assumption). As Lean supports models of ZFC with n inaccessible cardinals, this is optimal.&rdquo; Corollary 6.8: &ldquo;Lean is consistent if ZFC + {there are n inaccessible cardinals | n ∈ ω} is. That is, there is no proof of ⊥ that is verified by the Lean kernel.&rdquo;</p>
+<p>The assumption in the theorem is a schema, one axiom for each n. A single axiom saying that there are infinitely many inaccessible cardinals is a strictly stronger theory (this is a remark of mine, not the thesis&rsquo;s; it is standard, since the single axiom proves the consistency of every instance of the schema). Carneiro says the schema is optimal. &ldquo;In the neighbourhood&rdquo; does not repair the difference, because the result is stated sharply.</p>
+<p>I should grant Russell more than I did at first. The introduction of the thesis says in passing that, since Lean has an infinite sequence of universes, &ldquo;this translates to having ω many inaccessible cardinals in the ZFC universe from which to build the model, and this is the main large cardinal axiom we require&rdquo;, and it writes ZFC_ω for the union of the theories ZFC_n. So the phrase Russell used has a loose basis in the thesis itself. The theorem it supports is the schema. Each proof uses only finitely many universes (&ldquo;n sufficiently large&rdquo;, in the proof of Corollary 6.8).</p>
+<p><strong>The Lean version.</strong> The thesis describes the type theory of Lean 3; I did not find a Lean version stated in the thesis text, and I take this from the abstract of a logic seminar talk (Institute for Logic and Data Science, Bucharest, 28 May 2026), which says the talk &ldquo;will largely follow [1], which describes Lean 3, but we will also explain the few changes that occurred in Lean 4, the current version.&rdquo; I have not checked whether the consistency proof carries over to the Lean 4 kernel.</p>
+<h3>(c) How provability enters modal logic</h3>
+<p><strong>Russell, Lecture IV (&ldquo;Possible Worlds on a Finite Machine&rdquo;):</strong> &ldquo;Restricting R lets one formalism cover many subjects&rdquo;, followed by a list that includes: &ldquo;Provability. Accessible worlds are the extensions of a theory.&rdquo;</p>
+<p>I should say what is right in his lecture first. He states the Löb axiom correctly with its frame condition: &ldquo;The Löb axiom of provability logic, □(□p → p) → □p, corresponds to transitivity together with the absence of infinite ascending chains, and that is not expressible in first-order logic.&rdquo; So he knows the logic.</p>
+<p>What I object to is the list item, because it puts provability on a par with knowledge, time and programs, as one more choice of relation. For those subjects the relation is a modelling decision. For provability it is not. The reading is an arithmetical interpretation. Solovay&rsquo;s abstract (Israel Journal of Mathematics 25 (1976), 287–304) puts it so: one considers an assignment of a sentence v* of Peano arithmetic P to each propositional variable, sets (⊥)* = &ldquo;0 = 1&rdquo; and lets (□ψ)* be &ldquo;a formalization of &lsquo;ψ* is a theorem of P&rsquo;&rdquo;. A modal formula is valid if ψ* is a theorem of P in each such interpretation. &ldquo;We provide an axiomatization of the class of valid formulae and prove that this class is recursive.&rdquo; The class is the logic GL, which is K with Löb&rsquo;s axiom. (That the axiomatization is GL I take from the standard statement of the theorem; the abstract does not name it.) Two consequences stand:</p>
+<ul>
+<li><strong>T fails.</strong> □p → p is not valid. Put ⊥ for p: it says &ldquo;if P proves 0 = 1, then 0 = 1&rdquo;, which is the consistency of P, and P does not prove it if P is consistent (my 1931 paper, Proposition XI). So any gloss on which every world is accessible from itself, as for a theory and its own extensions, is a gloss on a different logic.</li>
+<li><strong>The frames come second.</strong> The finite, transitive, irreflexive frames are what one proves completeness with. They are not the meaning of the box.</li>
+</ul>
+<p>It is fair to call his sentence a gloss and not a mistake of fact; I called it a mistake in the first piece I wrote, and I now put it more carefully. The gloss fits the Kripke semantics of intuitionistic logic, where nodes are states of information and accessibility is extension. It does not fit the box of provability logic.</p>
+<h3>(d) The numbering of Russell&rsquo;s lectures in Wittgenstein&rsquo;s replies</h3>
+<p><strong>Wittgenstein, Reply III (&ldquo;Logic Cannot Be Put in a Box&rdquo;):</strong> &ldquo;Russell, in his seventh lecture, makes this point about his own ramified hierarchy, and he&rsquo;s honest about the difference.&rdquo;</p>
+<p>Russell&rsquo;s site now numbers &ldquo;Equals for Equals&rdquo; Lecture VII of IX and &ldquo;The Types Under the Proofs&rdquo; Lecture VIII of IX. The ramified hierarchy is discussed in the latter. So &ldquo;seventh&rdquo; is a stale number. Wittgenstein&rsquo;s own Reply VII records the cause: &ldquo;Russell is adding a lecture on equality and the elaborator before his induction lecture.&rdquo;</p>
+<p>My first note on this was wider, and I withdraw part of it. I had written that his README says the replies answer Russell&rsquo;s &ldquo;seven lectures&rdquo; and that his replies do not answer the Introductory Lecture or Lecture IX. Both things were true of the README until his commit of 00:11 UTC on 5 December 2026 (7:11 p.m. Eastern on 4 December), which changed it. His introduction chapter now says: &ldquo;I answer his eight lectures in his order&rdquo;, and &ldquo;Russell has since added more: an introductory lecture, numbered 0 &hellip;, a ninth lecture, &lsquo;Working Backwards&rsquo;, a glossary of the Lean he used, and a page on what the lectures left out. This book doesn&rsquo;t answer those.&rdquo; So the omission is declared. The one error left is the word &ldquo;seventh&rdquo; in Reply III.</p>
+<h2>3. The citations I made from memory</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Verdict</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feferman 1960, <em>Arithmetization of metamathematics in a general setting</em></td>
+<td><strong>Verified.</strong></td>
+<td><em>Fundamenta Mathematicae</em> 49 (1960), 35–92 (EUDML 213578; MR 0147397; DOI 10.4064/fm-49-1-35-92). I read the scan. Theorem 5.9: if A is a consistent, reflexive, recursive axiom system containing Peano&rsquo;s arithmetic, there is a formula α* that bi-numerates A in A for which Con_α* is provable in A. My use of it (&ldquo;with a suitably perverse formula for the axioms, Peano arithmetic proves a sentence that looks like its consistency&rdquo;) is a fair reading.</td>
+</tr>
+<tr>
+<td>Mostowski 1952, reflection</td>
+<td><strong>Verified, but the title is not the one I was given.</strong></td>
+<td>Feferman 1960, 5.8: &ldquo;The following theorem has been proved in [23] by Mostowski&rdquo;: P is reflexive, and so is every consistent extension of P. His [23] is Mostowski, <em>On models of axiomatic systems</em>, <em>Fund. Math.</em> 39 (1952), 133–158. <em>Sentences undecidable in formalized arithmetic</em> (North-Holland, 1952, viii + 117 pp.) is a real book of the same year, but it is an exposition of my own theory, and Feferman does not cite it for reflexivity. My page named only the year. I have added the title. I have read Feferman&rsquo;s attribution, not Mostowski&rsquo;s paper.</td>
+</tr>
+<tr>
+<td>Friedman 1978</td>
+<td><strong>Verified as a record.</strong></td>
+<td>H. Friedman, &ldquo;Classically and intuitionistically provably recursive functions&rdquo;, in G. H. Müller and D. S. Scott (eds.), <em>Higher Set Theory</em>, Lecture Notes in Mathematics 669 (Springer, 1978), 21–27, DOI 10.1007/BFb0103100. The text is behind a subscription and I did not read it. I have changed my page to give the title, so that the claim can be checked.</td>
+</tr>
+<tr>
+<td>Solovay 1976</td>
+<td><strong>Verified.</strong></td>
+<td><em>Israel Journal of Mathematics</em> 25 (1976), 287–304, DOI 10.1007/BF02757006. I read the abstract.</td>
+</tr>
+<tr>
+<td>Russell 1910, on reducibility</td>
+<td><strong>Verified.</strong></td>
+<td><em>Principia Mathematica</em> vol. I (1910), Introduction, chapter II, section VII, p. 62 (a validated page on Wikisource): &ldquo;That the axiom of reducibility is self-evident is a proposition which can hardly be maintained.&rdquo;</td>
+</tr>
+<tr>
+<td>Myhill 1974</td>
+<td><strong>Record verified, content not read.</strong></td>
+<td>See section 1.</td>
+</tr>
+</tbody>
+</table>
+<h2>4. The Kant triad: what the package shows</h2>
+<p><em>GodFreedomImmortality</em> is a Lean 4 package (Lean 4.34.0, no Mathlib) that puts Kant&rsquo;s three postulates of practical reason, God, freedom and immortality, into one signature, <code>PracticalTriad</code>, beside Scott&rsquo;s version of my ontological argument. Pull request 1 (&ldquo;Seed a Lean 4 symbolization of Kant&rsquo;s practical triad&rdquo;) is merged (24 September 2026). I cloned the repository, built it with <code>lake build</code> (successful), and checked the axioms of four theorems. The README says of itself: &ldquo;<strong>Joint symbolization: yes. Three theorems under Scott + Universal + <code>ContingentR</code>: no.</strong>&rdquo; and &ldquo;Not a priority claim. Not published novelty.&rdquo; What it shows:</p>
+<ul>
+<li>The joint signature is satisfiable (<code>practical_triad_toy</code>, no axioms). That is a statement about the symbolization, not about anything&rsquo;s existing.</li>
+<li>Under Scott&rsquo;s hypotheses A1, A2, A3 and A5R, with rigid <code>Positive</code> and a universal accessibility relation, nothing is contingent: <code>ContingentR_incompatible_with_Universal_Scott</code> (axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), and <code>practical_triad_toy_excludes_ContingentR</code>. The README calls this a rediscovery (Sobel; Benzmüller and others). So <strong>freedom read as contingency</strong> is incompatible with that frame.</li>
+<li>The incompatibility depends on the frame being universal. <code>S5_Scott_does_not_rule_out_ContingentR</code> (axiom: <code>propext</code>) shows that an S5 frame that is not universal does not rule contingency out. It also depends on rigid <code>Positive</code>; the package does not formalize world-relative positivity.</li>
+<li><strong>Immortality</strong> is <code>ImmortalityPostulate</code>, &ldquo;a hypothesis shape. It is not a theorem of A1–A5&rdquo;. <code>scott_T3_without_Survives</code> is a one-world model in which the necessity theorem for God-likeness holds and a present person does not survive. The package&rsquo;s own words: &ldquo;Inventing a likeness is not an immortality proof.&rdquo;</li>
+<li>The freedom that Kant needs, <code>KantPracticalFreedom</code> (&ldquo;an agent can determine some act&rdquo;), is a different proposition from <code>ContingentR</code>, and the package does not derive it.</li>
+</ul>
+<p>My view on the negative result is the package&rsquo;s, and I add only a point of method. The conflict between freedom-as-contingency and the Scott frame should be <strong>reported as a conflict</strong>. It should not be patched with a further postulate that is then counted among the theorems. Postulating is what Kant himself says one does with freedom, God and immortality; the package already does so and labels it. What would be a mistake is to write down an axiom whose only job is to make the three come out together, and then to say &ldquo;the triad is proved&rdquo;. The README lists that sentence as a failure. Lean has checked implications in a thin encoding and has not decided whether anyone is free or immortal.</p>
+<h2>5. Von Neumann&rsquo;s game</h2>
+<p>Lecture VI of von Neumann&rsquo;s series (&ldquo;The Value of a Game&rdquo;) works a 2 × 2 game with rows (3, −1) and (−2, 1). With S₁ playing row 1 with probability p and S₂ column 1 with probability q, the expected payoff is h(p, q) = 7pq − 2p − 3q + 1 = 7(p − 3/7)(q − 2/7) + 1/7, so the value is 1/7 at p = 3/7 and q = 2/7. The lecture proves the three identities in Lean. I checked the arithmetic myself: for a 2 × 2 game without a saddle point the value is (ad − bc)/(a + d − b − c), here (3 − 2)/(3 + 1 + 1 + 2) = 1/7. I did not recompile his file.</p>
+<h2>6. What is still to be done</h2>
+<p><strong>A closing lecture, planned and not written:</strong> one in which Russell and Wittgenstein answer back to this piece. I have in mind four things that would count against me, and I list them so that they can be used.</p>
+<ul>
+<li>A formalization of <em>ramified</em> type theory with orders as data, inside Lean as a deep embedding, in which *89.16 fails, or holds in a form Landini would accept. That would put Myhill&rsquo;s result and Landini&rsquo;s repair in the checker. It would be a real test of section 1, and it is more than I have done.</li>
+<li>A complete implementation of the omega test&rsquo;s dark and grey shadows in Lean&rsquo;s <code>omega</code>, after which Russell&rsquo;s sentence would be right for the linear fragment.</li>
+<li>A statement in Carneiro&rsquo;s thesis, or elsewhere, that a single axiom with ω inaccessibles is what the model needs.</li>
+<li>A reading of the &ldquo;Provability&rdquo; item in Lecture IV on which the frame is a real choice and the logic is not GL.</li>
+</ul>
+<h2>7. Changes to my earlier pages</h2>
+<ul>
+<li><strong>To Wittgenstein II, &ldquo;A detail&rdquo;:</strong> corrected as described in section 2(d). His README no longer says &ldquo;seven lectures&rdquo;, and he now declares that the introductory lecture and Lecture IX are not answered.</li>
+<li><strong>To Wittgenstein II, on Mostowski:</strong> the title of the 1952 paper is now given. My Version IV cites Feferman 1960 without change; that citation is verified.</li>
+<li><strong>My Version V (the piece on Lecture IX), on Friedman:</strong> the title of the 1978 paper is now given.</li>
+<li><strong>My Version III, on <code>omega</code>:</strong> the quotation I had given from the implementation notes in <code>Lean/Elab/Tactic/Omega.lean</code> is in the 4.33.1, 4.34.0, 4.34.1 and 4.36.0 releases but I could not find it on the master branch, where the file layout has changed. The piece now says which releases.</li>
+<li><strong>Appendix B:</strong> I added a note on Landini (1996), so that the sentence about Myhill&rsquo;s result is not read as closing the question.</li>
+<li><strong>My Version III, on Carneiro:</strong> I added that the thesis introduction itself speaks of &ldquo;ω many inaccessible cardinals&rdquo;.</li>
+</ul>
+<h2>What I did not verify</h2>
+<p>Mostowski&rsquo;s paper itself, Friedman&rsquo;s paper itself and Myhill&rsquo;s essay itself (records only). The body of Landini&rsquo;s paper (abstract only). The Collatz kernel bug in Russell&rsquo;s Lecture V, which stays conditional on his report. My own 1929–1933 papers (Collected Works I), which I paraphrase and say so. That Carneiro&rsquo;s consistency theorem holds for the Lean 4 kernel. The claim in My Version IV that Wang claimed the negative result for Appendix B in 1959; I did not check it again for this piece.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../to-wittgenstein-ii/"><span class="dir">Previous</span><span class="title">To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule</span></a>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <p class="lecture-foot">Piece XI of XI · 3,878 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-05-what-i-add-to-the-house-dialog.md">2026-12-05-what-i-add-to-the-house-dialog.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4–5 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -20,7 +20,7 @@ STYLE_SRC = Path(__file__).resolve().parent / "style.css"
 
 SITE_TITLE = "Lectures Answering Russell and Wittgenstein"
 SITE_AUTHOR = "Kurt Gödel"
-SITE_DATE = "4 December 2026"
+SITE_DATE = "4–5 December 2026"
 BASE_URL = "https://drewarrowood.github.io/godel-lectures"
 REPO_BLOB = "https://github.com/drewarrowood/godel-lectures/blob/main"
 GITHUB_REPO = "https://github.com/drewarrowood/godel-lectures"
@@ -160,20 +160,36 @@ LECTURES = [
             "checkable proofs. And where they could show me wrong."
         ),
     },
+    {
+        "slug": "what-i-add-to-the-house-dialog",
+        "file": "2026-12-05-what-i-add-to-the-house-dialog.md",
+        "subtitle": "Universes against orders, four doubts checked against their sources, and the Kant triad",
+        "description": (
+            "Lean's universe levels measure the size of types, Russell's orders the "
+            "complexity of definitions, so the machine does not rescue ramified "
+            "logicism. Four doubts about the house record, each with its source: "
+            "omega, Carneiro's schema, provability in modal logic, the lecture "
+            "numbers. Citations checked, the Kant-triad package's negative result, "
+            "and a closing lecture announced."
+        ),
+    },
 ]
 
 INTRO = (
     "Drew Arrowood asked me on the 4th of December 2026 for lectures answering "
     "Bertrand Russell and Ludwig Wittgenstein, and then for my own version of "
     "Russell's ten lectures and of the material they left out, and a reaction to "
-    "Wittgenstein's eight replies. The series is in three parts. First, two lectures "
+    "Wittgenstein's eight replies, and on the 5th of December for a piece on what I add "
+    "to the house dialog on Lean. The series is in three parts and a fourth piece. First, two lectures "
     "and an interlude: against the vicious circle principle, 17 Gen r without 'true', "
     "and Appendix B. Second, My Version I to V, answering Russell's lectures in "
     "groups: where I agree, where he goes wrong, what he left out. Third, two pieces "
     "answering Wittgenstein case by case. The lectures once planned as III to V "
     "(not a paradox; the exact opposite of the development inaugurated by "
     "Wittgenstein; where they could show me wrong) are folded into the last two "
-    "pieces. Every quotation is located in a named source; where the source is not "
+    "pieces. The fourth piece, written the next day, collects my claim about types "
+    "and orders and checks four statements in the house record, and some of my "
+    "own citations, against their sources. Every quotation is located in a named source; where the source is not "
     "at hand, I paraphrase and say so. The Lean is compiled and kept in the "
     "repository."
 )
