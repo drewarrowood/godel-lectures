@@ -8,7 +8,22 @@ Read them here: <https://drewarrowood.github.io/godel-lectures/>
 2. [What Stands Without "True"](https://drewarrowood.github.io/godel-lectures/what-stands-without-true/): an interlude on `17 Gen r`, at Wittgenstein's request
 3. [Appendix B and \*89.16](https://drewarrowood.github.io/godel-lectures/appendix-b/): Lecture II, the step in \*89.16
 
-Still to come: III. Not a paradox. IV. "The exact opposite of the development inaugurated by Wittgenstein." V. Where they could show me wrong.
+My version of Russell's ten lectures and of "What the Lectures Left Out" (where I agree, where he goes wrong, what he left out):
+
+4. [My Version I: The Contradiction, the Syllogism, and Two Values](https://drewarrowood.github.io/godel-lectures/my-version-the-contradiction-and-the-syllogism/): Introductory Lecture, Lectures I–II
+5. [My Version II: The Logic Inside the Logic, and the Box](https://drewarrowood.github.io/godel-lectures/my-version-the-logic-inside-and-the-box/): Lectures III–IV
+6. [My Version III: What a Fixed System Cannot Do, and How One Searches](https://drewarrowood.github.io/godel-lectures/my-version-limits-and-search/): Lectures V–VI
+7. [My Version IV: Equals for Equals, and the Types Under the Proofs](https://drewarrowood.github.io/godel-lectures/my-version-the-types-under-the-proofs/): Lectures VII–VIII; Lean's universes against ramified orders
+8. [My Version V: Working Backwards, and What the Lectures Left Out](https://drewarrowood.github.io/godel-lectures/my-version-working-backwards-and-what-was-left-out/): Lecture IX and the seventeen gaps
+
+Answering Wittgenstein's eight replies, case by case:
+
+9. [To Wittgenstein I](https://drewarrowood.github.io/godel-lectures/to-wittgenstein-i/): replies 1–4
+10. [To Wittgenstein II](https://drewarrowood.github.io/godel-lectures/to-wittgenstein-ii/): replies 5–8; whether the gap from `17 Gen r` is a defect of P; where they could show me wrong
+
+The lectures once planned as III–V are folded into pieces 9 and 10.
+
+The Lean cited in pieces 4–10 is in [`lean/GodelReplyCheck.lean`](lean/GodelReplyCheck.lean), with its output in `lean/GodelReplyCheck.out` (Lean 4.34.1, Mathlib v4.34.1).
 
 The dated Markdown files are the source. To rebuild the site:
 

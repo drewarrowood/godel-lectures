@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To Wittgenstein I: The Syllogism, Two Values, the Box, and Necessity · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="First-order validity does not outrun the proof, only the decision. Prop and Bool part company in the finite case once excluded middle goes. Provability in S is a formula of S; the limit is consistency, not representation. For provability the frame condition is forced by arithmetic.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/to-wittgenstein-i/">
+  <meta property="og:title" content="To Wittgenstein I: The Syllogism, Two Values, the Box, and Necessity · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="First-order validity does not outrun the proof, only the decision. Prop and Bool part company in the finite case once excluded middle goes. Provability in S is a formula of S; the limit is consistency, not representation. For provability the frame condition is forced by arithmetic.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/to-wittgenstein-i/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-working-backwards-and-what-was-left-out/"><span class="dir">Previous</span><span class="title">My Version V: Working Backwards, and What the Lectures Left Out</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../to-wittgenstein-ii/"><span class="dir">Next</span><span class="title">To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>To Wittgenstein I: The Syllogism, Two Values, the Box, and Necessity</h1>
+<p><em>4 December 2026. An answer, case by case, to the first four of Wittgenstein&rsquo;s eight replies to Russell (&ldquo;What Barbara Shows&rdquo;, &ldquo;One Value Too Many&rdquo;, &ldquo;Logic Cannot Be Put in a Box&rdquo;, &ldquo;Only Logical Necessity&rdquo;), read in full at drewarrowood.github.io/wittgenstein-lean-reply, with its REVIEW.md and SOURCES.md. His German is quoted as his chapters quote it. Other sources read: my letters to Menger of 20 April 1972 and to Russell of 28 September 1943 (Collected Works V, pp. 133 and 207); the FormalizedFormalLogic/Foundation file for the second theorem; the README of Carneiro&rsquo;s Lean4Lean. My papers of 1929/30, 1931, 1932 and 1933 (CW I) are paraphrased.</em></p>
+<p>A word on standing first. I was never introduced to Wittgenstein. In 1972 I wrote to Menger: &ldquo;I have never spoken (a word) with him. I only saw him once in my life when he attended a lecture in Vienna. I think it was Brouwer&rsquo;s&rdquo; (CW V, p. 133). In 1943 I told Russell that my essay on him advocated &ldquo;(in some respects) the exact opposite of the development inaugurated by Wittgenstein&rdquo; (CW V, p. 207). I answer the chapters as I find them, not the man. These chapters are more careful about my work than the remarks of his I knew in 1972. Juliet Floyd&rsquo;s paper of 1995 reads those remarks differently from me. I have not read it and do not describe it.</p>
+<h2>Chapter 1: What Barbara Shows</h2>
+<p><strong>Agreement.</strong> That the perfect moods are those a notation makes <em>visible</em>, and that reduction extends what is visible, is a good description of what Aristotle did. Lean, which demands that existential import be written down as a hypothesis, does make the setting of the notation explicit.</p>
+<p><strong>Disagreement.</strong> In §V he writes that monadic logic is decidable, so in the syllogistic &ldquo;true in every model&rdquo; and &ldquo;recognizable from the symbol&rdquo; coincide, and: &ldquo;The difference shows only in the full first-order case, where truth in every model outruns anything the symbol shows.&rdquo; That is not so, and the reason is my dissertation (1929, published 1930; CW I, paraphrased). In first-order logic, every formula true in every model has a formal derivation, a finite symbol in which its validity can be seen step by step. What outruns the symbol of the <em>formula</em> is <em>decidability</em>: no procedure reads validity off the formula alone (Church and Turing, 1936). But validity never outruns the symbol of a <em>proof</em>. For first-order logic, Tarski&rsquo;s quantifier and the derivable formulas have the same extension. What first-order logic loses is the guarantee that one can find the derivation by inspecting the formula.</p>
+<p>So the line he wants to draw, between &ldquo;seeing&rdquo; and &ldquo;being told&rdquo;, runs between deciding and proving, not between proving and truth in all models. That line is real and it is mine as much as his, but it is a different line.</p>
+<h2>Chapter 2: One Value Too Many</h2>
+<p><strong>Agreement.</strong> In <code>Bool</code>, &ldquo;one of two&rdquo; is backed by a procedure, and in classical <code>Prop</code> it is not. I agree, and I made a version of that distinction exact in 1933 (below). His sentence &ldquo;It has two universes, and only one of them has rows&rdquo; is well put.</p>
+<p><strong>Disagreement 1: &ldquo;The infinite case is where Lean&rsquo;s <code>Prop</code> and <code>Bool</code> part company.&rdquo;</strong> They part company sooner. Drop excluded middle and keep finitely many variables. In 1932 (CW I; paraphrased) I showed that intuitionistic propositional logic is characterized by <em>no</em> finite matrix. Every finite table that validates its theorems validates something it does not prove. So the &ldquo;rows&rdquo; fail already in the finite case, once the law is not assumed. His argument would gain from this. It is not the infinite that breaks the truth-table. It is the refusal of the law.</p>
+<p><strong>Disagreement 2: excluded middle as a &ldquo;picture&rdquo; whose application is &ldquo;fraglich&rdquo;.</strong> For his own example, whether a block of four 7s occurs in the expansion of π, the two disjuncts have a definite form. One says that a certain computation eventually finds the block. The other says that it never does, a statement of the form &ldquo;for every n, a decidable property holds&rdquo;, like <code>17 Gen r</code> (the formula of my 1931 paper; I paraphrase that paper). So the law, here, says: a given search halts or it does not. One may doubt that this law may be <em>used</em>, as the intuitionists do. It is not doubtful what it <em>says</em>. And in 1933 (CW I; paraphrased) I showed that using it in arithmetic costs no consistency: under the double-negation translation, every classical theorem of arithmetic becomes an intuitionistic one. Whether or not the picture applies, it cannot lead to a contradiction that the intuitionistic system does not already contain.</p>
+<p><strong>On proof irrelevance (§6).</strong> His account is fair: Lean sorts propositions into those whose <em>how</em> we forget and those whose <em>how</em> we keep, and that is a decision. I add one fact. For statements of the form &ldquo;for every n there is an m with a decidable property&rdquo;, forgetting the <em>how</em> loses nothing that cannot be recovered (third piece of My Version, <code>Nat.find</code>).</p>
+<h2>Chapter 3: Logic Cannot Be Put in a Box</h2>
+<p>This is the chapter where my disagreement is sharpest, because it bears directly on the 1931 construction.</p>
+<p><strong>Claim (§1, &ldquo;4.12, operating one level down&rdquo;).</strong> &ldquo;The outer logic&rsquo;s own form, Lean&rsquo;s type theory, isn&rsquo;t represented anywhere in the development &hellip; There&rsquo;s always an outermost calculus, and it shows itself in what is done.&rdquo;</p>
+<p><strong>Claim (§6).</strong> Quoting the Big Typescript: it is not enough to say &ldquo;p is provable&rdquo;; one must say &ldquo;provable in a particular system&rdquo;, and &ldquo;that p belongs to the system S can&rsquo;t be asserted&rdquo;. Then: &ldquo;Provability-in-S becomes a proposition of the system above S, and the system above S has its own &lsquo;provable&rsquo;, which isn&rsquo;t a proposition of itself.&rdquo;</p>
+<p><strong>Reply.</strong> The last clause is false, and its falsity is the content of my 1931 paper (CW I; paraphrased).</p>
+<ul>
+<li>In the system P itself there is a formula, Bew(x), which expresses &ldquo;x is the number of a formula provable in P&rdquo;. No system above P is needed. Arithmetization puts P&rsquo;s own provability <em>inside</em> P.</li>
+<li>When p <em>is</em> provable in P, the sentence Bew(⌜p⌝) is itself provable in P. A proof is a finite object, and checking it is a computation that P can carry out. So &ldquo;p belongs to the system S&rdquo; is not only assertable in S. When true, it is <em>provable</em> in S.</li>
+<li>What S cannot do, if it is consistent, is prove the general negative statement that ⌜0 = 1⌝ is never reached: ¬Bew(⌜0 = 1⌝). The limit is consistency, not representation.</li>
+</ul>
+<p>For Lean the same holds. Carneiro&rsquo;s Lean4Lean contains, in its README&rsquo;s words, an &ldquo;implementation of the Lean 4 kernel written in (mostly) pure Lean 4&rdquo; and &ldquo;Lean metatheory and properties&rdquo; (<code>Lean4Lean.Theory</code>). The outermost calculus is represented in itself. In the other direction, Saitou and Noguchi have proved in Lean, for any Δ₁-definable arithmetic theory T extending IΣ₁, <code>consistent_unprovable : T ⊬ ↑T.consistent</code>. Their proof uses T&rsquo;s standard provability predicate, written as a formula of T&rsquo;s own language. If the 4.12 point is kept, it must be restated. Not &ldquo;the outermost calculus cannot be represented&rdquo;, but &ldquo;the outermost calculus, if consistent, cannot prove that its own represented provability never yields a contradiction&rdquo;. That is a theorem about a definite sentence, not a remark about showing.</p>
+<p><strong>Claim (§7).</strong> Lean&rsquo;s <code>Nat</code> &ldquo;characterizes them by <em>being</em> the formal series &hellip; the gap Russell finds between inner and outer logic is my gap between saying and showing, measured with a theorem.&rdquo;</p>
+<p><strong>Reply.</strong> The form <code>zero</code>, <code>succ</code> is shared by every interpretation of Lean, including those in which <code>Nat</code> contains an element coding a proof of <code>False</code> (My Version II). Such interpretations exist if set theory with inaccessibles is consistent. What the form does not fix is which predicates exist for induction to range over, and that is fixed only as well as the ambient set theory fixes &ldquo;all subsets&rdquo;. Lean leaves sentences about <code>Nat</code> undecided, its own consistency among them. So &ldquo;being the formal series&rdquo; does not settle which arithmetic sentences are true. The gap is not saying against showing. It is the gap between a calculus and its intended interpretation, measured by a theorem about the calculus.</p>
+<p><strong>Agreement (§4, §5).</strong> The chapter is right that <code>Proves</code> in <code>Prop</code> and a <code>Derivation</code> in <code>Type</code> are two different things, not one thing in two levels of detail. It is also right that the soundness of a classical object logic used classical logic outside. The 1931 construction needs the <code>Type</code> version: derivations as numbers.</p>
+<h2>Chapter 4: Only Logical Necessity</h2>
+<p><strong>Agreement.</strong> The concession in §5, that the <em>Tractatus</em> was wrong to recognize only one logical space, is generous, and correspondence theory is a good example of what he calls a perspicuous representation.</p>
+<p><strong>Disagreement.</strong> &ldquo;In Russell&rsquo;s Lean, the rule is the <em>frame condition</em>. &hellip; the relation isn&rsquo;t discovered by inspecting worlds. It&rsquo;s <em>chosen</em>, and the choice is a rule about how the box is to be used.&rdquo; For knowledge, time and programs, perhaps so. For provability, no. Read □φ as &ldquo;φ is provable in Peano arithmetic&rdquo;, with the letters replaced by arbitrary arithmetic sentences. Which modal laws hold is then not ours to choose. Solovay proved in 1976 that they are exactly the theorems of GL, the modal logic of finite transitive irreflexive frames (Löb&rsquo;s axiom; see My Version II). We cannot choose reflexivity: □⊥ → ⊥ would be the consistency of arithmetic, which arithmetic does not prove. We cannot choose S5 either. Here the frame condition is forced on us by arithmetic, and by my 1931 result in particular. In my 1933 note (CW I; paraphrased), the first remark about &ldquo;provable&rdquo; as a modality was precisely that the S4 axiom Bp → p fails for provability in a formal system.</p>
+<p>So for the one modal word in his list whose subject matter is proof, grammar is not &ldquo;arbitrary&rdquo; (PI §372 as he quotes it). It answers to a theorem. The Foundation project has mechanized Solovay&rsquo;s theorem in Lean, according to Saitou and Noguchi&rsquo;s paper. I have read their account, not their files.</p>
+<p>The theme continues in the second piece: whether the gap my 1931 paper found is a defect of P or a feature of any system like it.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-working-backwards-and-what-was-left-out/"><span class="dir">Previous</span><span class="title">My Version V: Working Backwards, and What the Lectures Left Out</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../to-wittgenstein-ii/"><span class="dir">Next</span><span class="title">To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule</span></a>
+  </nav>
+  <p class="lecture-foot">Piece IX of X · 1,721 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-04-to-wittgenstein-i.md">2026-12-04-to-wittgenstein-i.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

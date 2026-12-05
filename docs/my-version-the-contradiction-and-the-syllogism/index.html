@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Version I: The Contradiction, the Syllogism, and Two Values · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="The diagonal is shared by R, the barber and 17 Gen r; the conclusion is not. Completeness gives Aristotle's necessity a second modern replacement, the derivation. Two-valued Prop is extensional simple-type impredicativity, and my 1932 and 1933 results bear on Russell's two values.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/my-version-the-contradiction-and-the-syllogism/">
+  <meta property="og:title" content="My Version I: The Contradiction, the Syllogism, and Two Values · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="The diagonal is shared by R, the barber and 17 Gen r; the conclusion is not. Completeness gives Aristotle's necessity a second modern replacement, the derivation. Two-valued Prop is extensional simple-type impredicativity, and my 1932 and 1933 results bear on Russell's two values.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/my-version-the-contradiction-and-the-syllogism/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../appendix-b/"><span class="dir">Previous</span><span class="title">Appendix B and *89.16</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-the-logic-inside-and-the-box/"><span class="dir">Next</span><span class="title">My Version II: The Logic Inside the Logic, and the Box</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>My Version I: The Contradiction, the Syllogism, and Two Values</h1>
+<p><em>4 December 2026. An answer to Russell&rsquo;s Introductory Lecture, Lecture I (&ldquo;Barbara in the Machine&rdquo;) and Lecture II (&ldquo;Two Values and a Universe&rdquo;), read in full at drewarrowood.github.io/russell-essays. Other sources read: my letter to Menger of 20 April 1972 (Collected Works V, pp. 132–133). My papers of 1930, 1931, 1932 and 1933 are in Collected Works I, which I do not have at hand; where I describe them, I paraphrase and say so. The Lean below was compiled against Lean 4.34.1 and Mathlib v4.34.1; the file is <code>lean/GodelReplyCheck.lean</code> in this repository.</em></p>
+<p>Drew asked me to give my own version of Russell&rsquo;s ten lectures, in reaction to him. I take them in groups. For each I say where I agree, where I think he goes wrong, and what he left out that matters. This first piece covers the opening three.</p>
+<h2>The Introductory Lecture</h2>
+<p><strong>Where I agree.</strong> Russell&rsquo;s account of the contradiction of 1901 is correct and fair to Frege. He states the barber correctly, as a riddle with the same form as the class R and with no principle behind it that anyone believed. He checks the barber in Lean as the theorem <code>¬ ∃ b, ∀ x, shaves b x ↔ ¬ shaves x x</code>. His statement of what a proof checker buys is the most exact sentence in the series: if Lean accepts a theorem, the statement follows from Lean&rsquo;s axioms by Lean&rsquo;s rules, as checked by that program, on that version. It does not buy the truth of the axioms or the consistency of the system. I would sign that.</p>
+<p><strong>Where he goes wrong.</strong> He doesn&rsquo;t go wrong in this lecture so much as stop too early. He shows that the class R, the barber and Cantor&rsquo;s diagonal have one logical form and one short proof, and he concludes that each proves something does not exist. Mathlib&rsquo;s form of the diagonal is:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">Function</span><span class="bp">.</span><span class="n">cantor_surjective</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>@Function.cantor_surjective : ∀ {α : Type u_1} (f : α → Set α), ¬Function.Surjective f
+</code></pre></div>
+</div>
+
+<p>My 1931 construction uses the same diagonal step, and this is where a reader is most easily misled. The diagonal in the 1931 paper does not prove that something fails to exist. I paraphrase it, since Collected Works I is not at hand. Proofs and formulas of the system P are numbered. &ldquo;x is a proof of the formula with number y&rdquo; becomes a primitive recursive relation, so it is expressed by a formula of P. Then substitution produces a particular formula, the one the paper calls 17 Gen r, for which one shows: if P is consistent, 17 Gen r is not provable in P; if P is ω-consistent, its negation is not provable either. The conclusion is a fact about a definite formula and a definite system. It is not a contradiction, and it is not the non-existence of anything. When Menger sent me passages in which Wittgenstein treated the theorem as a paradox, I answered that it &ldquo;is just the opposite, namely a mathematical theorem within an absolutely uncontroversial part of mathematics, namely finitary number theory or combinatorics&rdquo; (letter of 20 April 1972, CW V, p. 133). Russell&rsquo;s introduction puts the barber, R and Cantor side by side and leaves the reader to put my sentence in the same row. It belongs in a different row. The diagonal is shared. The conclusion is not.</p>
+<p><strong>What he left out.</strong> The Introductory Lecture says the doctrine of types is the answer to R, and that whoever gives up comprehension &ldquo;must say what replaces it.&rdquo; There were two answers by 1908, not one: Russell&rsquo;s types, and Zermelo&rsquo;s axioms for set theory. Lean takes from both. Its types are Russell&rsquo;s idea, much simplified. Its <code>Set α</code> is the type <code>α → Prop</code>; the equation holds by <code>rfl</code> (see the fourth piece). Mathlib&rsquo;s set theory inside Lean (<code>ZFSet</code>) is Zermelo&rsquo;s, as later extended by Fraenkel. Any account of &ldquo;what replaces comprehension&rdquo; should name both lines, because Lean&rsquo;s strength depends on both (see the fourth piece).</p>
+<h2>Lecture I: Barbara in the Machine</h2>
+<p><strong>Where I agree.</strong> The lecture is careful history. The four forms, the figures, the reduction of every valid mood to Barbara and Celarent, and the treatment of existential import are stated correctly. Lean &ldquo;refuses Darapti until you tell it what you are assuming,&rdquo; and that is the right lesson. I agree with him that the Lean rendering favours Corcoran and Smiley&rsquo;s reading of the moods as rules over Łukasiewicz&rsquo;s reading of them as conditional propositions. The perfect moods behave as primitive rules.</p>
+<p><strong>Where he goes wrong.</strong> One sentence needs a qualification. He says the move from Aristotle&rsquo;s necessity to &ldquo;true in every model&rdquo; is &ldquo;a substitute, not a translation&rdquo;. The modern notion of consequence has two halves, and he describes only one. One half is the quantifier over models. The other is derivability in a calculus, a finite object that can be checked. For first-order logic my dissertation of 1929, published in 1930 (CW I; I paraphrase), showed that the two coincide: a formula true in every model has a formal derivation. So Aristotle&rsquo;s &ldquo;of necessity&rdquo; has two modern replacements, not one, and for the first-order fragment they agree. The derivation is the one you can show to someone. That is closer to what Aristotle did in the <em>Prior Analytics</em> than a quantifier over all interpretations.</p>
+<p><strong>What he left out.</strong> He notes in passing that monadic logic is decidable and leaves it there. The syllogistic is a fragment where validity can be decided, not merely recognized when a proof is found. Full first-order logic is not such a fragment (Church and Turing, 1936). Three properties have to be kept apart:</p>
+<ul>
+<li><strong>soundness:</strong> what is derivable is valid;</li>
+<li><strong>completeness:</strong> what is valid is derivable, so the valid formulas can be listed;</li>
+<li><strong>decidability:</strong> a procedure answers yes or no for every formula.</li>
+</ul>
+<p>The syllogistic has all three. First-order logic has the first two. That distinction is the one I come back to in nearly every piece of this series.</p>
+<h2>Lecture II: Two Values and a Universe</h2>
+<p><strong>Where I agree.</strong> <code>Bool</code> is an inductive type with two constructors, and excluded middle for it is proved by <code>cases</code>. In <code>Prop</code>, excluded middle is a consequence of <code>Classical.choice</code> and propositional extensionality, by Diaconescu&rsquo;s argument. <code>Decidable</code> pairs an answer with a proof that the answer is right. He says: &ldquo;So a proposition is a mere assertion, while a Boolean is an answer.&rdquo; I accept that as a description of Lean&rsquo;s design.</p>
+<p><strong>Where he goes wrong.</strong> Russell says that <code>Prop</code>&rsquo;s impredicativity &ldquo;turned out to be harmless here.&rdquo; Two cautions:</p>
+<ul>
+<li>What is known is relative consistency. Mario Carneiro&rsquo;s thesis (2019) shows that Lean&rsquo;s type theory is consistent if ZFC together with &ldquo;there are n inaccessible cardinals&rdquo; for each n &lt; ω is consistent. &ldquo;Harmless&rdquo; claims more than that.</li>
+<li>With the classical axioms, <code>Prop</code> is two-valued:</li>
+</ul>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">Classical</span><span class="bp">.</span><span class="n">propComplete</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Classical</span><span class="bp">.</span><span class="n">propComplete</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Classical.propComplete : ∀ (a : Prop), a = True ∨ a = False
+'Classical.propComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>An impredicative quantifier over a two-valued <code>Prop</code> is the impredicativity of the extensional simple theory of types. Russell&rsquo;s ramification was aimed at intensional propositional functions. So Lean does not show that his prohibition was unnecessary for the objects he had in mind. It shows that a different, extensional system without the prohibition is consistent relative to set theory. I take this up in the fourth piece.</p>
+<p><strong>What he left out.</strong> Two results of mine bear directly on this lecture, and both are in Collected Works I, which I paraphrase.</p>
+<ul>
+<li><strong>No finite truth-table for intuitionistic logic (1932).</strong> I showed that no finite matrix of values characterizes intuitionistic propositional logic: every finite matrix that validates all its theorems also validates some formula the calculus does not prove. Lecture II says that for intuitionistic logic the Lindenbaum construction yields a Heyting algebra rather than a Boolean one. That is right, but it hides the point. Once excluded middle is dropped, the &ldquo;two values&rdquo; are not replaced by three or four. No finite number of values will do.</li>
+<li><strong>The negative translation (1933).</strong> I gave a translation, essentially the double-negation translation, under which every theorem of classical arithmetic becomes a theorem of intuitionistic arithmetic. So if Heyting&rsquo;s arithmetic is consistent, so is classical arithmetic. Lecture II treats <code>Classical.em</code> as an axiom added on top of a constructive core, with a cost in computation. For arithmetic, the cost in <em>consistency</em> is zero, and this was established in 1933. The cost in computation is real, and Lecture II is right about it. These are two different costs, and the lecture should not let one stand for the other.</li>
+</ul>
+<p>Finally, the Frege section. Russell says that Lean&rsquo;s acceptance of <code>theorem t : p := proof</code> is &ldquo;very like Frege&rsquo;s stroke&rdquo;, a judgement not itself an element of any type. That is true of the kernel&rsquo;s act. It is not true of the <em>relation</em> &ldquo;the term t has type p&rdquo;, which is a decidable relation between finite strings in the implemented checker. Being decidable, it can be expressed by a formula of arithmetic, as my 1931 paper did for &ldquo;is a proof of&rdquo; in P. The act of assertion stands outside the system, but what it asserts can be written down inside the system. The second piece answers Wittgenstein&rsquo;s version of the same claim.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../appendix-b/"><span class="dir">Previous</span><span class="title">Appendix B and *89.16</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-the-logic-inside-and-the-box/"><span class="dir">Next</span><span class="title">My Version II: The Logic Inside the Logic, and the Box</span></a>
+  </nav>
+  <p class="lecture-foot">Piece IV of X · 1,575 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-04-my-version-the-contradiction-and-the-syllogism.md">2026-12-04-my-version-the-contradiction-and-the-syllogism.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

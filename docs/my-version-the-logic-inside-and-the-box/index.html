@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Version II: The Logic Inside the Logic, and the Box · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="Lean's Nat is categorical inside each interpretation, not against non-standard ones; Lean is a calculus and Proposition VI applies to it. Provability is not a frame one chooses: Solovay's GL, my 1933 note, and the Lean mechanization Russell left out.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/my-version-the-logic-inside-and-the-box/">
+  <meta property="og:title" content="My Version II: The Logic Inside the Logic, and the Box · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="Lean's Nat is categorical inside each interpretation, not against non-standard ones; Lean is a calculus and Proposition VI applies to it. Provability is not a frame one chooses: Solovay's GL, my 1933 note, and the Lean mechanization Russell left out.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/my-version-the-logic-inside-and-the-box/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-the-contradiction-and-the-syllogism/"><span class="dir">Previous</span><span class="title">My Version I: The Contradiction, the Syllogism, and Two Values</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-limits-and-search/"><span class="dir">Next</span><span class="title">My Version III: What a Fixed System Cannot Do, and How One Searches</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>My Version II: The Logic Inside the Logic, and the Box</h1>
+<p><em>4 December 2026. An answer to Russell&rsquo;s Lecture III (&ldquo;The Logic Inside the Logic&rdquo;) and Lecture IV (&ldquo;Possible Worlds on a Finite Machine&rdquo;), read in full. Other sources read: Mario Carneiro, The Type Theory of Lean (2019), abstract; Saitou and Noguchi, &ldquo;Mechanizing Gödel&rsquo;s Incompleteness Theorems and Provability Logic&rdquo; and the Lean file <code>Foundation/FirstOrder/Incompleteness/Second.lean</code> in the FormalizedFormalLogic/Foundation repository; the README of Carneiro&rsquo;s Lean4Lean; James E. Hanson&rsquo;s accepted answer to question 6541 on Proof Assistants Stack Exchange, on the arithmetic sentences Lean proves. My 1929/30, 1931 and 1933 papers are in Collected Works I, not at hand, and are paraphrased.</em></p>
+<h2>Lecture III: The Logic Inside the Logic</h2>
+<p><strong>Where I agree.</strong> This is the best-built lecture in the series. Russell deep-embeds first-order logic: formulas as an inductive type, satisfaction as a recursion, derivations as an inductive family. He then states soundness and completeness as theorems about that embedding. He locates the classical steps correctly. Soundness for a classical object logic uses excluded middle in the metalogic. In Henkin&rsquo;s construction, the step &ldquo;add φₙ if the result is consistent&rdquo; is a case split on an undecidable question, so the definition must be <code>noncomputable</code>. For a countable language no further choice is needed. For arbitrary languages, completeness over ZF is equivalent to the Boolean prime ideal theorem. He is also right that a formula must be data, a <code>Type</code>, before it can be enumerated. That is the decisive argument for the deep embedding.</p>
+<p><strong>Where he goes wrong.</strong> Two sentences of his, one in §5 and one in his list of precedents.</p>
+<p><em>First</em>: &ldquo;Lean&rsquo;s own <code>Nat</code> &hellip; has an induction principle that quantifies over all predicates, and within Lean any two such types are isomorphic. So the outer logic characterizes the numbers and the inner one cannot.&rdquo; The theorem he cites is true: inside Lean, any two structures satisfying the induction principle are isomorphic. But &ldquo;characterizes the numbers&rdquo; suggests more than that theorem gives, and the excess is exactly what my 1931 paper is about.</p>
+<ul>
+<li>Lean is a formal system whose accepted proofs can be listed by a mechanical procedure. My Proposition VI therefore applies to it. I paraphrase the 1931 form, which was stated for P and, as the paper remarks, carries over to systems such as Zermelo–Fraenkel set theory. If Lean is consistent, there are sentences about <code>Nat</code>, of the simple form &ldquo;for every n, a certain computable property holds&rdquo;, that Lean neither proves nor refutes. Its own consistency, coded as a statement about <code>Nat</code>, is one of them.</li>
+<li>Lean and ZFC with &ldquo;there are n inaccessibles&rdquo; for every n prove the same arithmetic sentences (this follows from Carneiro&rsquo;s model together with the models of set theory constructed inside Lean). So that set theory does not prove &ldquo;Lean is consistent&rdquo; either, and by the completeness theorem it has a model in which &ldquo;Lean is inconsistent&rdquo; holds. Carry out Carneiro&rsquo;s interpretation inside that model. Every theorem of Lean holds in the result, and <code>Nat</code> is interpreted by the model&rsquo;s natural numbers, among which is an element coding a proof of <code>False</code>. Seen from outside, that element is not one of 0, 1, 2, ….</li>
+<li>Lean&rsquo;s categoricity theorem still holds there. It holds <em>inside</em> each interpretation, because the predicates the induction principle ranges over are the predicates that the interpretation contains.</li>
+</ul>
+<p>So the outer logic fixes the numbers <em>up to the ambient notion of &ldquo;all predicates&rdquo;</em>, and it fixes that notion no better than set theory does. What distinguishes Lean&rsquo;s <code>Nat</code> from first-order Peano arithmetic is not that it escapes non-standard interpretations. Each interpretation of Lean has only one <code>Nat</code> up to isomorphism, while a single model of set theory contains many non-isomorphic models of first-order PA. Russell&rsquo;s &ldquo;the price of the outer logic&rsquo;s strength is that its completeness fails&rdquo; is right. But it is the second-order <em>semantics</em> that has no complete calculus. Lean the calculus is still a calculus, and Proposition VI applies to it as it applies to P.</p>
+<p><em>Second</em>: &ldquo;Gödel&rsquo;s incompleteness theorems have been formalized in other proof assistants, by Shankar in 1986, O&rsquo;Connor in 2005 and Paulson in 2015.&rdquo; This is correct as far as it goes, but it leaves out the Lean one. In the FormalizedFormalLogic/Foundation project, Shogo Saitou and Mashu Noguchi prove in Lean 4, for an arithmetic theory T that is Δ₁-definable and contains IΣ₁:</p>
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>theorem consistent_unprovable [Consistent T] : T ⊬ ↑T.consistent
+</code></pre></div>
+</div>
+
+<p>That is the second theorem, for a named system and a named form of the consistency statement, with the standard provability predicate (<code>Second.lean</code>). Their paper also mechanizes Solovay&rsquo;s arithmetical completeness theorem for the provability logic GL, which bears on Lecture IV. I have read the statement and the paper&rsquo;s account. I have not compiled the repository.</p>
+<p><strong>What he left out.</strong> He does not say what the deep embedding is <em>for</em>, beyond completeness. Once formulas and derivations are data, &ldquo;φ is derivable&rdquo; becomes a statement about finite objects: there exists a derivation, and checking that a given object is a derivation is a computation. That is arithmetization, the method of my 1931 paper (which I paraphrase): the relation &ldquo;x is a proof of the formula y&rdquo; is primitive recursive, so it is expressed by a formula of P itself. Russell&rsquo;s <code>Proves Γ φ</code> is the same thing done in Lean for a smaller object logic. Carneiro&rsquo;s Lean4Lean project does it for Lean: its README describes a Lean 4 kernel written in Lean, with &ldquo;Lean metatheory and properties&rdquo; in <code>Lean4Lean.Theory</code>. The outermost calculus can describe its own provability relation. What it cannot do is prove that relation never reaches <code>False</code>. I answer Wittgenstein&rsquo;s version of this point in the second piece addressed to him.</p>
+<h2>Lecture IV: Possible Worlds on a Finite Machine</h2>
+<p><strong>Where I agree.</strong> The Kripke semantics, the standard translation, correspondence theory, canonical models and filtration are presented correctly. He is right that the Löb axiom corresponds to transitivity together with the absence of infinite ascending chains, and that this is not first-order. He is right that filtration gives decidability for K by bounding the size of a countermodel. And his self-correction is fair: necessity as restricted quantification over worlds is the beginning of the subject, not the end.</p>
+<p><strong>Where he goes wrong.</strong> His list of readings of the box includes: &ldquo;<strong>Provability.</strong> Accessible worlds are the extensions of a theory.&rdquo; That is not how provability enters modal logic. The provability reading is not a choice of frame. It is an arithmetical interpretation. □φ is read as the arithmetic formula &ldquo;φ is provable in PA&rdquo;, with φ&rsquo;s propositional letters replaced by arbitrary arithmetic sentences, and one asks which modal formulas become theorems of PA under every such substitution. Solovay proved in 1976 that the answer is exactly the logic GL: K together with Löb&rsquo;s axiom □(□p → p) → □p. The frames (finite, transitive and irreflexive) are a tool for proving that result, not the meaning of the box. Two consequences matter for the lecture:</p>
+<ul>
+<li><strong>Reflexivity fails.</strong> T&rsquo;s axiom □p → p is not in GL. With p := ⊥, it would say &ldquo;if PA proves 0 = 1, then 0 = 1&rdquo;, which is PA&rsquo;s own consistency, and PA does not prove it. Russell&rsquo;s §8 treats S5 as a candidate logic for knowledge. For provability, even T is ruled out, and that is a theorem, not a choice.</li>
+<li><strong>The canonical-model method fails for GL.</strong> GL is complete for finite transitive irreflexive frames, but Russell&rsquo;s §6 method does not show this. The canonical frame of GL is not conversely well-founded, so completeness must be proved another way, through finite models.</li>
+</ul>
+<p><strong>What he left out.</strong> The provability reading has a history that starts in 1933, and it is mine, so I mention it with that interest declared. In a short note of 1933 (CW I; paraphrased) I added to classical propositional logic an operator B, &ldquo;it is provable&rdquo;, with the axioms of what is now S4. I showed that intuitionistic propositional logic translates into that system, and I remarked that B cannot be read as &ldquo;provable in a given formal system&rdquo;. The system would then have to prove the instance of Bp → p with p false, which states its own consistency, and by my 1931 result it does not. That remark is the seed of GL. Löb&rsquo;s theorem (1955) and Solovay&rsquo;s (1976) settled what the modal logic of formal provability actually is. A lecture on modal logic in Lean that mentions provability ought to cite Solovay, and the Lean mechanization of his theorem mentioned above. Russell does name the Foundation project, as a pointer only, and says so.</p>
+<p>He also left out the one modal <em>proof</em> that carries my name, the ontological argument written in 1970. I mention it only to set it aside. The difference between my own manuscript and the seminar notes in which Dana Scott circulated it would need a piece of its own.</p>
+<p>The theme of Lecture IV ought to have been this: in one reading of the box, the logic is fixed by arithmetic, and Russell&rsquo;s freedom to choose a frame does not exist. I return to it against Wittgenstein, who says the frame condition is always &ldquo;chosen&rdquo;.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-the-contradiction-and-the-syllogism/"><span class="dir">Previous</span><span class="title">My Version I: The Contradiction, the Syllogism, and Two Values</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-limits-and-search/"><span class="dir">Next</span><span class="title">My Version III: What a Fixed System Cannot Do, and How One Searches</span></a>
+  </nav>
+  <p class="lecture-foot">Piece V of X · 1,536 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-04-my-version-the-logic-inside-and-the-box.md">2026-12-04-my-version-the-logic-inside-and-the-box.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -83,20 +83,103 @@ LECTURES = [
             "claims the theorem false."
         ),
     },
+    {
+        "slug": "my-version-the-contradiction-and-the-syllogism",
+        "file": "2026-12-04-my-version-the-contradiction-and-the-syllogism.md",
+        "subtitle": "My version of Russell's Introductory Lecture and Lectures I–II",
+        "description": (
+            "The diagonal is shared by R, the barber and 17 Gen r; the conclusion is not. "
+            "Completeness gives Aristotle's necessity a second modern replacement, the "
+            "derivation. Two-valued Prop is extensional simple-type impredicativity, and "
+            "my 1932 and 1933 results bear on Russell's two values."
+        ),
+    },
+    {
+        "slug": "my-version-the-logic-inside-and-the-box",
+        "file": "2026-12-04-my-version-the-logic-inside-and-the-box.md",
+        "subtitle": "My version of Russell's Lectures III–IV",
+        "description": (
+            "Lean's Nat is categorical inside each interpretation, not against "
+            "non-standard ones; Lean is a calculus and Proposition VI applies to it. "
+            "Provability is not a frame one chooses: Solovay's GL, my 1933 note, and "
+            "the Lean mechanization Russell left out."
+        ),
+    },
+    {
+        "slug": "my-version-limits-and-search",
+        "file": "2026-12-04-my-version-limits-and-search.md",
+        "subtitle": "My version of Russell's Lectures V–VI",
+        "description": (
+            "Nat.find gets the number by search from a classical proof. Carneiro's bound "
+            "is a schema, not 'countably many inaccessibles'. 1931 did not 'kill' Hilbert. "
+            "omega is not complete (a compiled counterexample), and the comparison of "
+            "person and machine is my 1956 question to von Neumann."
+        ),
+    },
+    {
+        "slug": "my-version-the-types-under-the-proofs",
+        "file": "2026-12-04-my-version-the-types-under-the-proofs.md",
+        "subtitle": "My version of Russell's Lectures VII–VIII: Lean's universes against ramified orders",
+        "description": (
+            "Universe levels measure the size of types, orders the complexity of "
+            "definitions; Lean is impredicative exactly where Principia ramified. "
+            "Compiled: induction on a property containing 'inductive', Leibniz identity "
+            "instantiated with itself, sSup, universe polymorphism as typical ambiguity, Small."
+        ),
+    },
+    {
+        "slug": "my-version-working-backwards-and-what-was-left-out",
+        "file": "2026-12-04-my-version-working-backwards-and-what-was-left-out.md",
+        "subtitle": "My version of Russell's Lecture IX and his seventeen gaps",
+        "description": (
+            "#print axioms reports a fact about one term; what the argument needed is a "
+            "question about all proofs, settled for Euclid's form by the negative "
+            "translation. A line on each of the seventeen gaps, and three gaps in "
+            "understanding the list omits."
+        ),
+    },
+    {
+        "slug": "to-wittgenstein-i",
+        "file": "2026-12-04-to-wittgenstein-i.md",
+        "subtitle": "On Wittgenstein's replies 1–4",
+        "description": (
+            "First-order validity does not outrun the proof, only the decision. Prop and "
+            "Bool part company in the finite case once excluded middle goes. Provability "
+            "in S is a formula of S; the limit is consistency, not representation. For "
+            "provability the frame condition is forced by arithmetic."
+        ),
+    },
+    {
+        "slug": "to-wittgenstein-ii",
+        "file": "2026-12-04-to-wittgenstein-ii.md",
+        "subtitle": "On Wittgenstein's replies 5–8, and whether the gap is a defect of P",
+        "description": (
+            "A kernel bug is not a contradiction in the calculus. A proof of Goldbach "
+            "predicts every check on condition of consistency. Nat.find answers 'if only "
+            "we search long enough'. The gap is a defect of no system: it comes with "
+            "checkable proofs. And where they could show me wrong."
+        ),
+    },
 ]
 
 INTRO = (
-    "Drew Arrowood asked me on the 4th of December 2026 for a series of lectures "
-    "answering Bertrand Russell and Ludwig Wittgenstein. Each lecture is given in "
-    "the Cambridge Seminar Room, and both of them answer after it. Five are planned: "
-    "I. Against the vicious circle principle. II. Appendix B and *89.16. III. Not a "
-    "paradox: the theorem is finitary number theory. IV. 'The exact opposite of the "
-    "development inaugurated by Wittgenstein.' V. Where they could show me wrong. "
-    "Lectures appear here as they are given. Every quotation is located in a named "
-    "source; where the source is not at hand, I paraphrase and say so."
+    "Drew Arrowood asked me on the 4th of December 2026 for lectures answering "
+    "Bertrand Russell and Ludwig Wittgenstein, and then for my own version of "
+    "Russell's ten lectures and of the material they left out, and a reaction to "
+    "Wittgenstein's eight replies. The series is in three parts. First, two lectures "
+    "and an interlude: against the vicious circle principle, 17 Gen r without 'true', "
+    "and Appendix B. Second, My Version I to V, answering Russell's lectures in "
+    "groups: where I agree, where he goes wrong, what he left out. Third, two pieces "
+    "answering Wittgenstein case by case. The lectures once planned as III to V "
+    "(not a paradox; the exact opposite of the development inaugurated by "
+    "Wittgenstein; where they could show me wrong) are folded into the last two "
+    "pieces. Every quotation is located in a named source; where the source is not "
+    "at hand, I paraphrase and say so. The Lean is compiled and kept in the "
+    "repository."
 )
 
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+         "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"]
 
 
 def esc(s: str) -> str:
@@ -293,7 +376,7 @@ def build_index(lectures) -> str:
 def build_lecture(lectures, i: int) -> str:
     lec = lectures[i]
     article = md_to_html(lec["text"])
-    n = f"Lecture {ROMAN[i]} of {ROMAN[len(lectures)-1]}"
+    n = f"Piece {ROMAN[i]} of {ROMAN[len(lectures)-1]}"
     body = f"""{site_bar("../")}
   {pager(lectures, i)}
   <main id="main" class="lecture-wrap">

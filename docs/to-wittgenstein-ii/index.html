@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="A kernel bug is not a contradiction in the calculus. A proof of Goldbach predicts every check on condition of consistency. Nat.find answers 'if only we search long enough'. The gap is a defect of no system: it comes with checkable proofs. And where they could show me wrong.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/to-wittgenstein-ii/">
+  <meta property="og:title" content="To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="A kernel bug is not a contradiction in the calculus. A proof of Goldbach predicts every check on condition of consistency. Nat.find answers 'if only we search long enough'. The gap is a defect of no system: it comes with checkable proofs. And where they could show me wrong.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/to-wittgenstein-ii/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../to-wittgenstein-i/"><span class="dir">Previous</span><span class="title">To Wittgenstein I: The Syllogism, Two Values, the Box, and Necessity</span></a>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>To Wittgenstein II: The Kernel, the Search, the Sign, and the Rule</h1>
+<p><em>4 December 2026. An answer, case by case, to the last four of Wittgenstein&rsquo;s eight replies (&ldquo;What the Kernel Accepts&rdquo;, &ldquo;Tell Me How You Search&rdquo;, &ldquo;What the Sign Shows&rdquo;, &ldquo;The Rule Under the Types&rdquo;), read in full. His German is quoted as his chapters quote it. Other sources read: my letter to Menger of 20 April 1972 (CW V, p. 133); &ldquo;Über eine bisher noch nicht benützte Erweiterung des finiten Standpunktes&rdquo; (1958, CW II, p. 244, with footnote 5); &ldquo;Some basic theorems on the foundations of mathematics and their implications&rdquo; (1951, CW III, p. 310); &ldquo;What is Cantor&rsquo;s continuum problem?&rdquo; (1964 version, CW II, pp. 261, 268); Lean 4.34.1&rsquo;s <code>omega</code> documentation; Mathlib&rsquo;s <code>Nat.find</code>; Carneiro&rsquo;s thesis abstract. My 1931 paper (CW I) is paraphrased. Lean checks are in <code>lean/GodelReplyCheck.lean</code>.</em></p>
+<h2>Chapter 5: What the Kernel Accepts</h2>
+<p><strong>Agreement.</strong> &ldquo;&lsquo;Checked by Lean&rsquo; means checked by a particular program on a particular day&rdquo; is exact. The calculating machine that nods is a fair figure for an implementation that can fail. Independent checkers are the right remedy.</p>
+<p><strong>Disagreement 1: a contradiction &ldquo;sealed off&rdquo;.</strong> He cites his 1939 question whether a contradiction is harmless if it can be sealed off. He then says of the kernel bug that, Russell reports, let someone &ldquo;disprove&rdquo; Collatz: &ldquo;The contradiction did no harm, because people understood the calculus well enough to locate it.&rdquo; I have not verified the report. But on his own description, what was located and repaired was a fault in a <em>program</em>, a place where the machine accepted a term that the calculus does not admit. That is not a contradiction <em>in the calculus</em>. Inside the calculus a contradiction cannot be sealed off:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span><span class="bp">.</span><span class="n">elim</span>
+</code></pre></div>
+</div>
+
+<p>A proof of <code>False</code> in Lean&rsquo;s logic would prove every proposition, the Collatz conjecture and its negation together, with no place to draw a boundary. Sealing it off would mean changing the logic, to one in which ex falso fails, and that is a different calculus, not a repaired one. His chapter treats the bug and an inconsistency as two sizes of one thing (&ldquo;on a larger scale&rdquo;). They are different in kind. A bug is a disagreement between a program and a calculus. An inconsistency is a property of the calculus, and no program can repair it. In 1972 I found, in the passage of his Menger sent me, &ldquo;the &lsquo;superstitious fear of mathematicians of a contradiction&rsquo;&rdquo;, and I wrote that the whole passage &ldquo;seems nonsense to me&rdquo; (CW V, p. 133). His chapter here is more careful than that passage. His own 1939 remark, that the harm is &ldquo;that we don&rsquo;t know our way about in the calculus&rdquo;, is right. But for a classical calculus, knowing one&rsquo;s way about includes knowing that a single contradiction leaves nothing standing.</p>
+<p><strong>Disagreement 2: §8, &ldquo;a &lsquo;geometrical&rsquo; proof&rdquo;.</strong> The analogy with ruler-and-compass impossibility is apt in one respect. Both are proofs that a certain construction cannot be carried out, and both belong to ordinary mathematics. As I wrote to Menger, my theorem is &ldquo;a mathematical theorem within an absolutely uncontroversial part of mathematics, namely finitary number theory or combinatorics&rdquo; (CW V, p. 133). But he continues: &ldquo;Its &lsquo;truth&rsquo; is established by a proof in a stronger system &hellip; It&rsquo;s a proof, in one game, about the limits of another.&rdquo; For the first theorem this is wrong in a precise way. I paraphrase 1931. P proves the implication &ldquo;if P is consistent, then <code>17 Gen r</code>&rdquo;. What a stronger system supplies is only the hypothesis, P&rsquo;s consistency. The unprovability proof is not a move in another game. It is finitary, and it can be formalized in P itself.</p>
+<p><strong>Disagreement 3: &ldquo;&lsquo;vouching for itself&rsquo; was never something a calculus could do, any more than a ruler can measure its own length.&rdquo;</strong> Here the analogy fails. Peano arithmetic <em>does</em> prove the consistency of each of its finitely axiomatized subsystems (Mostowski&rsquo;s reflection result, 1952). The ruler measures every finite segment of itself. My Proposition XI says only that, if P is consistent, it does not prove its own consistency in the standard formulation. Saitou and Noguchi&rsquo;s Lean theorem has the same shape, with the formulation named: <code>T ⊬ ↑T.consistent</code>. Which formula is used matters. With a deliberately perverse formula for the axioms, Peano arithmetic proves a sentence that <em>looks</em> like its consistency (Feferman, 1960). A limit of this kind is a theorem about a named sentence, not a fact about rulers.</p>
+<h2>Chapter 6: Tell Me How You Search</h2>
+<p><strong>Agreement.</strong> His distinction from the Big Typescript, between searching &ldquo;within a system&rdquo;, with a space given in advance and a criterion of success, and &ldquo;searching&rdquo; where no system has been fixed, is a good one. His analysis of <code>decide</code>, <code>exact?</code> and <code>aesop</code> as searches within a system is correct.</p>
+<p><strong>Disagreement 1: <code>omega</code>.</strong> He accepts Russell&rsquo;s &ldquo;Within its fragment, <code>omega</code> is complete: a true claim is proved, a false one is refuted,&rdquo; and calls it &ldquo;search in a fully described space&rdquo;. Lean&rsquo;s documentation says: &ldquo;It is not yet a full decision procedure (no &lsquo;dark&rsquo; or &lsquo;grey&rsquo; shadows)&rdquo;. My Version III gives a true linear fact about two integers on which <code>omega</code> fails and which compiles once a case split is added. The space is described, but <code>omega</code> does not search all of it.</p>
+<p><strong>Disagreement 2: the Goldbach remark.</strong> He quotes the Big Typescript: someone checks even numbers and conjectures he will meet no counterexample as long as he lives; if the theorem is then proved, &ldquo;does it also prove the man&rsquo;s conjecture? How is that possible?&rdquo; His answer is that the proof &ldquo;gives the proposition a different grammar&rdquo;. There is a sharper answer, and it is a theorem. Let S be any system that contains elementary arithmetic and proves Goldbach&rsquo;s conjecture. If some even number failed to be a sum of two primes, S would prove that failure as well, because the check is a finite computation and S can verify it. So S would be inconsistent. A proof of Goldbach in S therefore predicts every check <em>on condition of S&rsquo;s consistency</em>. That condition is itself a prediction about a search of exactly the man&rsquo;s kind: that a search through S&rsquo;s proofs never reaches 0 = 1. The man&rsquo;s conjecture and the theorem are connected by one more sentence of the same form, Con(S). This is not a change of grammar. It is the statement whose unprovability in S my Proposition XI establishes.</p>
+<p><strong>Disagreement 3: §1, &ldquo;where it doesn&rsquo;t take place within a system&rdquo;.</strong> Every search Lean conducts, by a tactic, a person or a learned prover, takes place within one enumerable system, Lean&rsquo;s. Finding <code>n! + 1</code> does not leave that system (My Version III). Mathematical &ldquo;searching&rdquo; in his sense, outside any system, happens at one point only: the choice of new axioms. In 1956 I wrote to von Neumann that the mathematician&rsquo;s work on yes-or-no questions might be replaced by machines entirely, adding in a footnote: &ldquo;Except for the formulation of axioms&rdquo; (CW V, p. 375).</p>
+<p><strong>The question of my Lecture IV: is the gap a defect of P or a feature?</strong> This is where his chapters and my planned fourth lecture meet. I say: neither, if &ldquo;defect&rdquo; and &ldquo;feature&rdquo; mean properties P happens to have.</p>
+<ul>
+<li>It is not a defect of P. The 1931 argument (paraphrased) uses only two properties of P. &ldquo;Proof of&rdquo; is decided by a mechanical procedure, and enough arithmetic is present to express that procedure. Every system with those two properties, if consistent, has a sentence like <code>17 Gen r</code> that it does not prove. Lean has both properties. So do ZFC and Mathlib. Strengthening P does not remove the gap. It moves it to a new sentence.</li>
+<li>Nor is it a design feature anyone chose. It follows from the property everyone wants: that proofs can be checked. A system without the gap would be one whose proofs no machine could check, and Wittgenstein&rsquo;s kernel, the nodding machine, could not nod at them.</li>
+<li>What remains open is not formal at all. Can the gap be closed <em>step by step</em>, by axioms that &ldquo;force themselves upon us as being true&rdquo; (1964, CW II, p. 268), so that set theory &ldquo;can be supplemented without arbitrariness by new axioms which only unfold the content of the concept of set&rdquo; (CW II, p. 261)? I believe so, but my theorems do not prove it. In 1951 I said the most that I think is proved: a disjunction. Either the evident axioms &ldquo;can never be comprised in a finite rule&rdquo;, or there are absolutely unsolvable diophantine problems, &ldquo;where the case that both terms of the disjunction are true is not excluded, so that there are, strictly speaking, three alternatives&rdquo; (CW III, p. 310). That disjunction does not show that the mind is not a machine.</li>
+</ul>
+<h2>Chapter 7: What the Sign Shows</h2>
+<p><strong>Agreement.</strong> He states the line between definitional equality (&ldquo;shown&rdquo;, <code>rfl</code>) and propositional equality (&ldquo;said&rdquo;, built by <code>rw</code>, <code>calc</code>, induction) correctly. His observation that the elaborator chooses which of the two you face is the most useful sentence in the chapter.</p>
+<p><strong>Disagreement.</strong> He treats the line as if it were fixed by the signs. It is fixed by a <em>choice of definition</em>. <code>n + 0 = n</code> holds by <code>rfl</code> and <code>0 + n = n</code> needs induction, only because <code>Nat.add</code> recurses on its second argument. Had it been defined on the first, the cases would be reversed. What &ldquo;shows itself&rdquo; depends on how we wrote the recursion. Nor is &ldquo;shown&rdquo; always something the kernel can see. Carneiro&rsquo;s thesis proves that type checking for Lean&rsquo;s theory, as specified, &ldquo;is undecidable&rdquo;, and that the implemented checker is &ldquo;a decidable non-transitive underapproximation of the typing judgment&rdquo;. There are definitional equalities that hold and that the kernel does not confirm, or that it does not confirm in time. The line between shown and said is therefore not one line. There is the line drawn by the theory and the line drawn by the program, and they differ.</p>
+<h2>Chapter 8: The Rule Under the Types</h2>
+<p><strong>Agreement.</strong> He is right that the 3.332 remark, that no sign contains itself, survives. The 1931 construction confirms it in a way he does not mention. <code>17 Gen r</code> does not contain its own sign or its own number. It contains a <em>description</em> of its number, obtained by substitution, and the arithmetic of substitution, which P can carry out, shows that the description fits it. Self-reference without self-containment: the sign stays smaller than its own name.</p>
+<p><strong>Disagreement 1: §5, existence proofs and search.</strong> He quotes the Big Typescript: &ldquo;&lsquo;if only we search long enough&rsquo; means nothing at all (this applies to existence proofs in general)&rdquo;. Then: &ldquo;Lean has turned my &lsquo;that&rsquo;s nonsense&rsquo; into a typing rule &hellip; an existence proof in <code>Prop</code> doesn&rsquo;t contain a search procedure, and Lean won&rsquo;t let you pretend it does.&rdquo; Lean does something more interesting:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">nextPrime</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Nat</span><span class="bp">.</span><span class="n">find</span><span class="w"> </span><span class="o">(</span><span class="n">Nat</span><span class="bp">.</span><span class="n">exists_infinite_primes</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">nextPrime</span><span class="w"> </span><span class="mi">1000</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>1009
+</code></pre></div>
+</div>
+
+<p><code>Nat.find</code> takes exactly the <code>Prop</code> proof he describes and returns a number. It searches 0, 1, 2, … for the first number with the decidable property, and the existence proof guarantees, through the accessibility predicate <code>Acc</code>, that the search ends. &ldquo;If only we search long enough&rdquo; is here given a precise sense: a well-founded recursion whose termination is a theorem. He is right that <code>∃</code> cannot be taken apart into data. He is wrong that Lean refuses the search. The case my 1958 footnote 5 set apart is precisely this one: an operation whose executability is not evident from the chain of definitions but rests on a proof (CW II, p. 244; My Version III).</p>
+<p><strong>Disagreement 2: §3, &ldquo;infinity &hellip; is <em>shown</em> by the form of the declaration.&rdquo;</strong> The declaration of <code>Nat</code> does not avoid an axiom of infinity. It <em>is</em> one, stated as a rule. No set-theoretic interpretation of Lean, Carneiro&rsquo;s included, exists without an infinite set. The consistency of Lean&rsquo;s rules for inductive types is known only relative to ZFC, which contains the axiom of infinity, together with inaccessibles. What 5.535 calls &ldquo;shown&rdquo; is assumed, in the form of a rule, and it is assumed with the full strength of the axiom it replaces.</p>
+<p><strong>On §4, the recursor and the &ldquo;etc.&rdquo;.</strong> This is where my 1958 paper agrees with him more than either of us might expect. I took the notion of a computable function of finite type as primitive and wrote, in footnote 5, that one may doubt whether we have a sufficiently clear idea of the content of this notion, but not whether the axioms given for it hold (CW II, p. 244; my paraphrase of the German). That is a position on the &ldquo;etc.&rdquo;. The rule can be grasped and its axioms known to hold even when no description of it is complete. I do not think this is his position. It is near enough to it to argue with.</p>
+<p><strong>A detail.</strong> His §1 attributes the types lecture to Russell&rsquo;s &ldquo;seventh lecture&rdquo;. On Russell&rsquo;s site it is now Lecture VIII. His README says the replies answer Russell&rsquo;s &ldquo;seven lectures in order&rdquo;. Russell&rsquo;s site now has an Introductory Lecture and Lectures I–IX. His replies do not answer the Introductory Lecture or Lecture IX.</p>
+<h2>Where they could show me wrong</h2>
+<p>My Lecture V was to say where Russell and Wittgenstein could show me wrong. Here it is, briefly and in definite terms.</p>
+<ul>
+<li><strong>The disjunction of 1951 could be sharpened against me.</strong> It could be shown that a definite, finitely described rule yields every axiom I would call evident. That would leave only the second horn: absolutely unsolvable problems. My theorems do not exclude it.</li>
+<li><strong>The 1956 question could be answered.</strong> If φ(n) grows slowly, then within any fixed system the contrast between how a person and how a machine finds a proof disappears. That would be &ldquo;except for the formulation of axioms&rdquo;, as I said.</li>
+<li><strong>The defence of impredicativity in 1944 could fail.</strong> It rests on the objects existing independently of our constructions. If Wittgenstein shows that this assumption is idle, that nothing in mathematical practice depends on it, then Lean&rsquo;s consistency relative to ZFC with inaccessibles is all that is left. And that is a theorem about calculi, which he would accept.</li>
+</ul>
+<p>What would <em>not</em> show me wrong is the word &ldquo;incompleteness&rdquo; used as a badge. The 1931 paper proves statements about the formula <code>17 Gen r</code> and the system P, and about every system that checks its proofs as P does. It proves nothing about reason.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../to-wittgenstein-i/"><span class="dir">Previous</span><span class="title">To Wittgenstein I: The Syllogism, Two Values, the Box, and Necessity</span></a>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <p class="lecture-foot">Piece X of X · 2,446 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-04-to-wittgenstein-ii.md">2026-12-04-to-wittgenstein-ii.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

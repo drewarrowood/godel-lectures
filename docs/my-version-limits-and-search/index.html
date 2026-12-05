@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Version III: What a Fixed System Cannot Do, and How One Searches · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="Nat.find gets the number by search from a classical proof. Carneiro's bound is a schema, not 'countably many inaccessibles'. 1931 did not 'kill' Hilbert. omega is not complete (a compiled counterexample), and the comparison of person and machine is my 1956 question to von Neumann.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/my-version-limits-and-search/">
+  <meta property="og:title" content="My Version III: What a Fixed System Cannot Do, and How One Searches · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="Nat.find gets the number by search from a classical proof. Carneiro's bound is a schema, not 'countably many inaccessibles'. 1931 did not 'kill' Hilbert. omega is not complete (a compiled counterexample), and the comparison of person and machine is my 1956 question to von Neumann.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/my-version-limits-and-search/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-the-logic-inside-and-the-box/"><span class="dir">Previous</span><span class="title">My Version II: The Logic Inside the Logic, and the Box</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-the-types-under-the-proofs/"><span class="dir">Next</span><span class="title">My Version IV: Equals for Equals, and the Types Under the Proofs</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>My Version III: What a Fixed System Cannot Do, and How One Searches</h1>
+<p><em>4 December 2026. An answer to Russell&rsquo;s Lecture V (&ldquo;What Lean Cannot Do&rdquo;) and Lecture VI (&ldquo;Two Ways to Look for a Proof&rdquo;), read in full. Other sources read: my letter to von Neumann of 20 March 1956 (Collected Works V, pp. 372–377, German with the printed English translation); &ldquo;Über eine bisher noch nicht benützte Erweiterung des finiten Standpunktes&rdquo; (1958, Collected Works II, p. 244); the documentation of <code>omega</code> in the Lean 4.34.1 sources (<code>Init/Tactics.lean</code>, <code>Lean/Elab/Tactic/Omega.lean</code>); Mathlib&rsquo;s <code>Mathlib/Data/Nat/Find.lean</code>; Carneiro&rsquo;s thesis abstract. My 1931 paper is paraphrased from memory of its content; Collected Works I is not at hand.</em></p>
+<h2>Lecture V: What Lean Cannot Do</h2>
+<p><strong>Where I agree.</strong> §1, §3, §5 and §6 are sound. The kernel believes its axioms. <code>native_decide</code> adds trust in the compiler. A checked proof is not an understood one. The library is an edition. The choice of what to prove happens outside the kernel. I add only that §1 keeps computation and proof apart, as they should be kept: <code>native_decide</code> trusts a computation that is <em>not</em> a proof term checked by the kernel, and Russell says so.</p>
+<p><strong>Where he goes wrong.</strong></p>
+<p><em>§2.</em> &ldquo;You cannot take a proof that some number exists and pull the number out of it, unless the proposition is the special kind that has at most one proof anyway.&rdquo; Lean will not let you take apart a proof of <code>∃ n, p n</code> by cases to produce a number. But for a decidable property of natural numbers, Mathlib does produce the number, from nothing but the proof:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">nextPrime</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Nat</span><span class="bp">.</span><span class="n">find</span><span class="w"> </span><span class="o">(</span><span class="n">Nat</span><span class="bp">.</span><span class="n">exists_infinite_primes</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">nextPrime</span><span class="w"> </span><span class="mi">20</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">nextPrime</span><span class="w"> </span><span class="mi">1000</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Nat</span><span class="bp">.</span><span class="n">exists_infinite_primes</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">nextPrime</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>23
+1009
+'Nat.exists_infinite_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nextPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+</code></pre></div>
+</div>
+
+<p>How does it work? <code>Nat.find</code> is defined in <code>Mathlib/Data/Nat/Find.lean</code> by <code>WellFounded.fix</code> along the relation &ldquo;the next number, while no smaller number has the property&rdquo;. The existence proof is used only to show that this relation is well-founded. Its accessibility predicate <code>Acc</code> is one of the &ldquo;special kind&rdquo; Russell mentions, which may be eliminated into data. So the number is not <em>extracted from</em> the proof. It is <em>found by search</em>, and the proof guarantees that the search ends. That is a different thing, and in this case the proof used choice (<code>#print axioms</code> says so). Russell is right that the route of the proof is invisible. He is wrong that the number is out of reach.</p>
+<p>The distinction has a precise ancestor. In 1958 I took as primitive &ldquo;the notion of computable function of finite type&rdquo;, explained as an operation that can always be carried out, and I wrote that &ldquo;dieser Begriff ist als unmittelbar verständlich zu betrachten&rdquo; (CW II, p. 244; in my translation here, this notion is to be regarded as immediately intelligible). In footnote 5 I added a condition: if the notion of computable function is not to contain the notion of proof implicitly, then the executability of the operations must be evident from the chain of definitions, as it is for all functions of the system T. <code>Nat.find</code> is a computable function whose executability is <em>not</em> evident from its definitions. It rests on a proof, here a classical one. Lean&rsquo;s recursion over <code>Acc</code> is exactly the case my footnote set apart.</p>
+<p><em>§4.</em> Three corrections.</p>
+<ul>
+<li>&ldquo;Mario Carneiro&rsquo;s analysis puts its consistency strength in the neighbourhood of ZFC with countably many inaccessible cardinals.&rdquo; The thesis states consistency relative to ZFC + {there are n inaccessible cardinals | n &lt; ω}, which is a schema, one axiom for each n, and calls it optimal because Lean models ZFC with n inaccessibles for every n. &ldquo;ZFC with countably many inaccessibles&rdquo; more naturally reads as one axiom asserting ω of them, which is a strictly stronger theory. &ldquo;In the neighbourhood&rdquo; does not repair this; the theorem is sharp, and should be quoted sharply. Carneiro&rsquo;s result also concerns Lean 3&rsquo;s type theory; Lean 4&rsquo;s kernel has features the thesis does not cover.</li>
+<li>&ldquo;The hope I shared with Hilbert &hellip; is dead, and it was Gödel who killed it in 1931.&rdquo; My 1931 paper said something more limited. I paraphrase it, since Collected Works I is not at hand. Proposition XI shows that if P is consistent, its consistency cannot be proved by means formalizable in P. The paper said expressly that this does not contradict Hilbert&rsquo;s formalist standpoint, because it is conceivable that there are finitary proofs that cannot be represented in P. What became of the programme afterwards were consistency proofs by methods that go beyond the system: Gentzen&rsquo;s for arithmetic, by transfinite induction up to ε₀, and my own of 1958, by computable functionals of finite type. These do not secure arithmetic in the sense Hilbert hoped. They also do not leave it with nothing. &ldquo;Killed&rdquo; is a slogan, and the paper gives no support for it.</li>
+<li>&ldquo;Almost nothing anyone wants to prove is of that kind.&rdquo; Neither Russell nor anyone else knows this. Proposition VI gives a sentence of the form &ldquo;for every n, a computable property holds of n&rdquo; that is undecided if the system is consistent. It says nothing about which <em>other</em> such sentences are undecided. Goldbach&rsquo;s conjecture has that form. Whether Lean decides it is not known. That a sentence is undecided is a theorem when it has been proved, and not before.</li>
+</ul>
+<p><strong>What he left out.</strong> The gap in §4 is not a property of Lean&rsquo;s design. The same property that makes Lean trustworthy produces it: a mechanical procedure recognizes its proofs. My Proposition VI applies to every consistent system whose proofs can be checked mechanically and which contains a certain amount of arithmetic. A system that escaped it would be one whose proofs could not be checked, and Russell values Lean precisely because it can check them. I take this up as the theme of the last piece.</p>
+<h2>Lecture VI: Two Ways to Look for a Proof</h2>
+<p><strong>Where I agree.</strong> &ldquo;Looking is not the same as checking&rdquo; is the right title. The kernel checks a term. Tactics, <code>exact?</code>, <code>aesop</code> and learned provers produce candidate terms. The worked proofs (the odd numbers, Euclid, √2, <code>six_dvd</code>) are clear, and the remark about <code>generalizing q</code> is the kind of thing a person really does.</p>
+<p><strong>Where he goes wrong.</strong></p>
+<p><em><code>omega</code> is not complete.</em> &ldquo;Within its fragment, <code>omega</code> is complete: a true claim is proved, a false one is refuted.&rdquo; Lean&rsquo;s own documentation says otherwise. The docstring in <code>Init/Tactics.lean</code> reads: &ldquo;It is not yet a full decision procedure (no &lsquo;dark&rsquo; or &lsquo;grey&rsquo; shadows)&rdquo;. The implementation notes in <code>Lean/Elab/Tactic/Omega.lean</code> say that &ldquo;if the real shadow is satisfiable we must fail, and report that we couldn&rsquo;t find a contradiction, even though the problem may be unsatisfiable.&rdquo; Here is a true linear fact about integers that <code>omega</code> cannot prove by itself. It is Pugh&rsquo;s example of a dark shadow, the case the missing part of the algorithm handles:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">pugh</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">27</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">11</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">13</span><span class="bp">*</span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">11</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">13</span><span class="bp">*</span><span class="n">y</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">45</span><span class="o">)</span>
+<span class="w">    </span><span class="o">(</span><span class="n">h3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">-</span><span class="mi">10</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">7</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">9</span><span class="bp">*</span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h4</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">7</span><span class="bp">*</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">9</span><span class="bp">*</span><span class="n">y</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">4</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">fail_if_success</span><span class="w"> </span><span class="n">omega</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hx</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">-</span><span class="mi">10</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">omega</span>
+<span class="w">  </span><span class="k">obtain</span><span class="w"> </span><span class="bp">⟨</span><span class="n">hx1</span><span class="o">,</span><span class="w"> </span><span class="n">hx2</span><span class="bp">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">hx</span>
+<span class="w">  </span><span class="n">interval_cases</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">omega</span>
+</code></pre></div>
+</div>
+
+<p>This compiles. <code>fail_if_success omega</code> succeeds only because <code>omega</code> fails on the goal. Run alone, it reports &ldquo;omega could not prove the goal: a possible counterexample may satisfy the constraints&rdquo;. Over the reals the region is not empty, but it contains no integer point. A case split on x settles it. <code>omega</code> is also restricted to quantifier-free problems, so even a complete implementation would decide only that fragment of Presburger arithmetic, not the whole theory. Wittgenstein&rsquo;s reply to this lecture repeats Russell&rsquo;s sentence.</p>
+<p><em>&ldquo;No search procedure proposes <code>n! + 1</code>.&rdquo;</em> A blind one does. The proofs of a fixed system can be enumerated, and so can the terms. <code>(n.factorial + 1).minFac</code> is a short term, and a procedure that tries every term in order of length reaches it after finitely many steps:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="o">(</span><span class="n">Nat</span><span class="bp">.</span><span class="n">factorial</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="bp">.</span><span class="n">minFac</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>11
+</code></pre></div>
+</div>
+
+<p>The real question is how long the search takes, and that question has a precise form. In 1956 I wrote to von Neumann (CW V, English translation p. 375): &ldquo;Obviously, it is easy to construct a Turing machine that allows us to decide, for each formula F of the restricted functional calculus and every natural number n, whether F has a proof of length n.&rdquo; Let φ(n) be the number of steps an optimal such machine needs in the worst case. If φ(n) grew only like K·n or K·n², &ldquo;this would clearly mean that the thinking of a mathematician in the case of yes-or-no questions could be completely replaced by machines, in spite of the unsolvability of the Entscheidungsproblem.&rdquo; The word &ldquo;completely&rdquo; carries a footnote: &ldquo;Except for the formulation of axioms.&rdquo; That footnote is the answer to Russell&rsquo;s §9. The contrast between &ldquo;how a machine looks&rdquo; and &ldquo;how a person looks&rdquo; is, within a fixed system, a question about φ(n). It is a question of how long the search takes, not of what the search can reach. It is still open.</p>
+<p><em>&ldquo;A person looks by changing the space.&rdquo;</em> Inventing <code>n! + 1</code> does not change the space. The term was always among the terms of the system, and the proof was always among its proofs. What changes the space of provable statements is a new <em>axiom</em>. That is the exception in the 1956 footnote, and it is the only place where my 1931 results touch the comparison between person and machine at all.</p>
+<p><strong>What he left out.</strong> The 1956 question itself. Russell&rsquo;s lecture is about search, and it never states the one precise problem about search that would decide his comparison. I do not claim to know its answer. Nor does it follow from my theorems that a mind is not a machine. In 1951 (CW III, p. 310) I stated the most I think follows: a disjunction. Either the evident axioms of mathematics cannot be comprised in a finite rule, or there are diophantine problems that no proof the human mind can conceive will decide, &ldquo;where the case that both terms of the disjunction are true is not excluded, so that there are, strictly speaking, three alternatives.&rdquo;</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-the-logic-inside-and-the-box/"><span class="dir">Previous</span><span class="title">My Version II: The Logic Inside the Logic, and the Box</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-the-types-under-the-proofs/"><span class="dir">Next</span><span class="title">My Version IV: Equals for Equals, and the Types Under the Proofs</span></a>
+  </nav>
+  <p class="lecture-foot">Piece VI of X · 1,744 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-04-my-version-limits-and-search.md">2026-12-04-my-version-limits-and-search.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

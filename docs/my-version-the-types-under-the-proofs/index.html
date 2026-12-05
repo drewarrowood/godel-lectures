@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Version IV: Equals for Equals, and the Types Under the Proofs · Lectures Answering Russell and Wittgenstein</title>
+  <meta name="description" content="Universe levels measure the size of types, orders the complexity of definitions; Lean is impredicative exactly where Principia ramified. Compiled: induction on a property containing 'inductive', Leibniz identity instantiated with itself, sSup, universe polymorphism as typical ambiguity, Small.">
+  <meta name="author" content="Kurt Gödel">
+  <link rel="canonical" href="https://drewarrowood.github.io/godel-lectures/my-version-the-types-under-the-proofs/">
+  <meta property="og:title" content="My Version IV: Equals for Equals, and the Types Under the Proofs · Lectures Answering Russell and Wittgenstein">
+  <meta property="og:description" content="Universe levels measure the size of types, orders the complexity of definitions; Lean is impredicative exactly where Principia ramified. Compiled: induction on a property containing 'inductive', Leibniz identity instantiated with itself, sSup, universe polymorphism as typical ambiguity, Small.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/godel-lectures/my-version-the-types-under-the-proofs/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Lectures Answering Russell and Wittgenstein</a>
+    <span>Kurt Gödel</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-limits-and-search/"><span class="dir">Previous</span><span class="title">My Version III: What a Fixed System Cannot Do, and How One Searches</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-working-backwards-and-what-was-left-out/"><span class="dir">Next</span><span class="title">My Version V: Working Backwards, and What the Lectures Left Out</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>My Version IV: Equals for Equals, and the Types Under the Proofs</h1>
+<p><em>4 December 2026. An answer to Russell&rsquo;s Lecture VII (&ldquo;Equals for Equals&rdquo;) and Lecture VIII (&ldquo;The Types Under the Proofs&rdquo;), read in full. Other sources read: my &ldquo;Russell&rsquo;s mathematical logic&rdquo; (1944), Collected Works II, pp. 120, 127–128, 134 and 137; my letter to von Neumann of 20 March 1956, CW V, pp. 376–377; Carneiro&rsquo;s thesis abstract (2019); Coquand and Paulin, &ldquo;Inductively defined types&rdquo; (preliminary version, introduction). Every Lean fragment below was compiled against Lean 4.34.1 and Mathlib v4.34.1 and is in <code>lean/GodelReplyCheck.lean</code>.</em></p>
+<h2>Lecture VII: Equals for Equals</h2>
+<p><strong>Where I agree.</strong> The account of the elaborator is the most useful practical teaching in the series. <code>2 / 3</code> is <code>0</code> because a default instance chose ℕ, and the machine prints its choice when asked. Pythagoras comes out three ways because three types were meant. Russell quotes me correctly: in 1944 I said that <em>Principia</em>&rsquo;s lack of formal precision in its foundations made it, in that respect, &ldquo;a considerable step backwards as compared with Frege&rdquo;, and that &ldquo;what is missing, above all, is a precise statement of the syntax of the formalism&rdquo; (CW II, p. 120). He is also right that <code>rw</code>&rsquo;s error &ldquo;motive is not type correct&rdquo; is the kind of case an unstated substitution rule would mishandle.</p>
+<p><strong>Where he goes wrong.</strong> Two places.</p>
+<p><em>First</em>, about Leibniz&rsquo;s identity in Lean, he says the quantification over every <code>P : α → Prop</code> &ldquo;is legitimate because <code>Prop</code> is impredicative, a property of the Calculus of Constructions&rdquo;. A calculus having a property does not make the property legitimate. What Lean&rsquo;s impredicativity has is a set-theoretic model (Carneiro), and so consistency relative to ZFC with inaccessibles. Whether the definition is <em>legitimate</em> is the question I raised in 1944, and the answer there depended on what the objects are. The vicious circle principle in its first form &ldquo;applies only if the entities involved are constructed by ourselves&rdquo;. For &ldquo;objects that exist independently of our constructions, there is nothing in the least absurd in the existence of totalities containing members which can be described &hellip; only by reference to this totality&rdquo; (CW II, pp. 127–128). Lean&rsquo;s impredicative <code>Prop</code> is justified, if at all, by the second reading. Russell&rsquo;s own reading was the first, and Lean does not answer it.</p>
+<p><em>Second</em>, &ldquo;Lean has no such contexts&rdquo;, meaning contexts where substitution of equals fails. Inside Lean&rsquo;s logic that is right. Every function respects <code>Eq</code>. But Lean also handles <em>codes</em> of terms: <code>Expr</code> in metaprograms, and, inside the logic, deep-embedded formulas such as Russell&rsquo;s own in Lecture III. In codes, equals are not interchangeable: the code of <code>2 + 2</code> is not the code of <code>4</code>. This is not a curiosity. It is the setting of my 1931 paper, where provability is a property of numbers of formulas. It is also why a statement of consistency is intensional: it depends on how the axioms are presented, not only on which theorems follow. Feferman showed (1960) that with a suitably perverse formula representing the axioms of Peano arithmetic, the arithmetic proves the resulting &ldquo;consistency&rdquo; sentence. The second theorem holds for the standard presentation. So substitution fails, in mathematics, exactly where mathematics talks about its own syntax. This is the case Russell needed for George IV and Scott.</p>
+<p><strong>What he left out.</strong> A precise statement of syntax was not just missing from <em>Principia</em>. It was supplied in 1931, for the system P, as the price of the result. I paraphrase, since Collected Works I is not at hand: substitution, &ldquo;is a formula&rdquo;, &ldquo;is an axiom&rdquo; and &ldquo;is a proof of&rdquo; were defined there as primitive recursive functions and relations of the numbers of signs, one by one. <code>rw</code> is the substitution rule written down. The 1931 paper wrote it down <em>as arithmetic</em>, which is what makes provability expressible in the system itself.</p>
+<h2>Lecture VIII: The Types Under the Proofs</h2>
+<p>The lecture states Lean&rsquo;s type theory correctly: Pi types; <code>Sort u</code>, with <code>Prop = Sort 0</code> and <code>Type u = Sort (u+1)</code>; the impredicativity of <code>Prop</code>; non-cumulativity and <code>ULift</code>; proof irrelevance; recursors and motives; and the restriction on large elimination. I verified each point he states. Drew asked me to be exact about the one comparison the lecture makes too briefly: Lean&rsquo;s universe hierarchy against Russell&rsquo;s ramified hierarchy. Russell says that Lean &ldquo;keeps a strict predicative ladder only for <code>Type</code>&rdquo; and that &ldquo;the consistent repair was, once more, a ladder of levels&rdquo;. The words &ldquo;ladder&rdquo; and &ldquo;levels&rdquo; make the two look alike. Here is what concretely differs.</p>
+<h3>1. What a level measures</h3>
+<p>In the ramified theory, a propositional function of individuals receives an <em>order</em> according to the totalities its definition quantifies over. A function defined by quantifying over functions of order n is of order n + 1. The same argument type therefore carries infinitely many orders of functions.</p>
+<p>In Lean, the type of a predicate of natural numbers is <code>ℕ → Prop</code>. That is all. What the definition mentions makes no difference:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">))</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">n</span>
+
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="o">(</span><span class="n">Ind</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="w"> </span><span class="mi">5</span><span class="o">,</span><span class="w"> </span><span class="n">Nonempty</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="o">)</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Ind : ℕ → Prop
+fun n =&gt; ∀ (α : Type 5), Nonempty α → n = n : ℕ → Prop
+</code></pre></div>
+</div>
+
+<p><code>Ind</code> is Frege&rsquo;s and Russell&rsquo;s &ldquo;inductive number&rdquo;, defined by quantifying over all hereditary properties. Its type is the type of those properties. The second predicate quantifies over a universe five levels up and is still a predicate of naturals. A universe level in Lean measures the <em>size of a type</em>, the collection a type belongs to. It does not measure the <em>complexity of a definition</em>. Orders measure the complexity of definitions. Lean has no orders at all.</p>
+<h3>2. Where the predicative restriction falls</h3>
+<p>Lean&rsquo;s rule for the sort of a Pi type is that <code>(x : A) → B</code> lives in <code>Sort (imax u v)</code> when <code>A : Sort u</code> and <code>B : Sort v</code>. Here <code>imax u 0 = 0</code>. So any quantification whose body is a proposition is a proposition, whatever it ranges over. Predicativity applies only when the body is a type:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="o">((</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">α</span><span class="o">)</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>∀ (P : ℕ → Prop), P 0 → P 0 : Prop
+(α : Type) → α → α : Type 1
+</code></pre></div>
+</div>
+
+<p>So Lean is impredicative exactly where the ramified theory imposed orders, on propositions and propositional functions. It is predicative only where <em>Principia</em> had no corresponding question, at types formed by quantifying over a universe of types. The ladder Russell compares to his own stands on a different floor.</p>
+<h3>3. Induction on a property that mentions &ldquo;inductive&rdquo;</h3>
+<p>This is the difficulty of my Lecture II. In the ramified theory, induction over the integers of order n works only for properties of order n. The property you want often mentions &ldquo;integer&rdquo; itself, and that is of order n + 1. Appendix B&rsquo;s lemma *89.16 tried to close the gap and, as I said in 1944, the proof is &ldquo;certainly not conclusive&rdquo;. (Wang claimed the negative answer in 1959, and Myhill proved it in 1974.) In Lean the step is a one-line application of <code>Ind</code>&rsquo;s quantifier to a predicate that contains <code>Ind</code>:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">theorem</span><span class="w"> </span><span class="n">ind_zero</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="n">h0</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">h0</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">ind_succ</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">h0</span><span class="w"> </span><span class="n">hs</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hs</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">h0</span><span class="w"> </span><span class="n">hs</span><span class="o">)</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">ind_ind</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">h</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">Ind</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">))</span>
+<span class="w">    </span><span class="bp">⟨</span><span class="n">ind_zero</span><span class="o">,</span><span class="w"> </span><span class="n">Or</span><span class="bp">.</span><span class="n">inl</span><span class="w"> </span><span class="n">rfl</span><span class="bp">⟩</span>
+<span class="w">    </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">hk</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">⟨</span><span class="n">ind_succ</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="n">hk</span><span class="bp">.</span><span class="m">1</span><span class="o">,</span><span class="w"> </span><span class="n">Or</span><span class="bp">.</span><span class="n">inr</span><span class="w"> </span><span class="bp">⟨</span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">hk</span><span class="bp">.</span><span class="m">1</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="bp">⟩⟩</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">ind_ind</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'ind_ind' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>No reducibility axiom is used and none of the three classical axioms is used either. The impredicativity is in the rule for <code>Prop</code>, not in an added axiom.</p>
+<h3>4. Identity</h3>
+<p><em>Principia</em>&rsquo;s *13·01 defines <code>x = y</code> by agreement on predicative functions, and reducibility is needed to extend the agreement to all functions (Russell says so in Lecture VII). In Lean, <code>Eq</code> is an inductive type. Leibniz&rsquo;s identity can be defined impredicatively, and its symmetry is proved by instantiating its own quantifier with a predicate built from it:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">def</span><span class="w"> </span><span class="n">LEq</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">leq_symm</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LEq</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">LEq</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">h</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">LEq</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="bp">_</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hP</span><span class="o">)</span>
+
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">leq_symm</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'leq_symm' does not depend on any axioms
+</code></pre></div>
+</div>
+
+<p>The predicate <code>fun x =&gt; LEq x a</code> quantifies over all <code>α → Prop</code>, including itself. In the ramified theory it would be of higher order than the functions <code>LEq</code> quantifies over, and the instantiation would be forbidden.</p>
+<h3>5. Least upper bounds</h3>
+<p>The standard example of an impredicative definition in analysis is the least upper bound of a bounded set of reals, characterized by reference to all upper bounds. Mathlib states completeness of ℝ for every nonempty bounded <code>s : Set ℝ</code>, with no condition on how <code>s</code> was defined:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">Real</span><span class="bp">.</span><span class="n">isLUB_sSup</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>@Real.isLUB_sSup : ∀ {s : Set ℝ}, s.Nonempty → BddAbove s → IsLUB s (sSup s)
+</code></pre></div>
+</div>
+
+<p>In 1956 I asked von Neumann what he thought &ldquo;of the efforts to base analysis on ramified type theory&rdquo;, and gave my own view: &ldquo;I believe that in important parts of analysis there are impredicative inference methods that cannot be eliminated&rdquo; (CW V, p. 377). Mathlib follows the impredicative course without comment, and every theorem that uses <code>sSup</code> follows it with Mathlib.</p>
+<h3>6. Non-cumulativity and ambiguity</h3>
+<p>Lean&rsquo;s universes are not cumulative: a <code>Type</code> is not a <code>Type 1</code>, and <code>ULift</code> must be applied by hand (Russell shows the error). The repair for writing the same definition at every level is <em>universe polymorphism</em>:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">universe</span><span class="w"> </span><span class="n">u</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">twice</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Sort</span><span class="w"> </span><span class="n">u</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="o">)</span>
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">twice</span><span class="bp">.</span><span class="o">{</span><span class="mi">0</span><span class="o">}</span>
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">twice</span><span class="bp">.</span><span class="o">{</span><span class="mi">1</span><span class="o">}</span>
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">twice</span><span class="bp">.</span><span class="o">{</span><span class="mi">3</span><span class="o">}</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>@twice : ∀ {α : Prop}, (α → α) → α → α
+@twice : {α : Type} → (α → α) → α → α
+@twice : {α : Type 2} → (α → α) → α → α
+</code></pre></div>
+</div>
+
+<p>This is <em>Principia</em>&rsquo;s typical ambiguity made precise. My judgment of typical ambiguity in 1944 applies to it word for word. It is &ldquo;a step in this direction&rdquo;, towards a concept that is &ldquo;something behind all its various &lsquo;realizations&rsquo; on the different levels&rdquo;, but &ldquo;since, however, it only adds certain simplifying symbolic conventions to the theory of types, it does not de facto go beyond this theory&rdquo; (CW II, p. 137). In Lean, a universe variable is a parameter of a declaration. No term quantifies over levels, and <code>twice</code> is a schema of constants, one at each level, not one object.</p>
+<h3>7. Where something like reducibility survives</h3>
+<p>Reducibility said that every function is equivalent to a predicative one. Lean has no need of it in <code>Prop</code>. For <em>types</em> it has an analogue, Mathlib&rsquo;s class <code>Small</code>. A type is <code>Small.{w}</code> if it is equivalent to a type in <code>Type w</code>, and then <code>Shrink</code> names that smaller copy:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Small</span><span class="bp">.</span><span class="o">{</span><span class="mi">0</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">ULift</span><span class="bp">.</span><span class="o">{</span><span class="mi">3</span><span class="o">}</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">inferInstance</span>
+<span class="bp">#</span><span class="n">check</span><span class="w"> </span><span class="bp">@</span><span class="n">Shrink</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>Shrink.{u_1, u_2} : (α : Type u_2) → [Small.{u_1, u_2} α] → Type u_1
+</code></pre></div>
+</div>
+
+<p>The difference from 1910 is the whole point. <code>Small</code> is a proposition proved case by case, not an axiom asserted for every type. Russell&rsquo;s 1910 Introduction already conceded that reducibility was not self-evident. Mathlib does not assume it at all.</p>
+<h3>8. Extensional, two-valued, classical</h3>
+<p>Lean&rsquo;s predicates are extensional (<code>funext</code> and <code>propext</code>), and with the classical axioms <code>Prop</code> has two values (<code>Classical.propComplete</code>, in the first piece). Carneiro&rsquo;s model interprets <code>Prop</code> as a two-element set and <code>ℕ → Prop</code> as the full power set of the natural numbers. So Lean&rsquo;s impredicativity is Ramsey&rsquo;s, not Russell&rsquo;s. It is the simple theory of types with classes taken extensionally. Of Ramsey&rsquo;s viewpoint I wrote in 1944 that it &ldquo;is, of course, everything but constructivistic, unless one means constructions of an infinite mind&rdquo; (CW II, p. 134). Russell&rsquo;s orders were meant for intensional propositional functions, built by us. Lean does not show that the orders were unnecessary <em>for those</em>. It replaces those objects with extensional ones and keeps no orders. That is a change of subject, and a good one for mathematics. The history should describe it as a change of subject.</p>
+<h3>9. What has no counterpart in <em>Principia</em></h3>
+<p>Two features of Lean&rsquo;s <code>Prop</code> have no precedent in the ramified theory, and both bear on consistency rather than on orders:</p>
+<ul>
+<li><strong>Proof irrelevance is definitional.</strong> Any two proofs of <code>p</code> are equal by <code>rfl</code>.</li>
+<li><strong>Large elimination is restricted.</strong> Only subsingleton propositions (<code>Eq</code>, <code>And</code>, <code>False</code>, <code>Acc</code>, …) eliminate into data.</li>
+</ul>
+<p>The restriction is what keeps definitional proof irrelevance consistent. If a proof of <code>p ∨ q</code> could be eliminated into <code>Bool</code>, two proofs that the kernel treats as equal could yield different Booleans. Carneiro&rsquo;s thesis records the price in the metatheory: &ldquo;type checking is undecidable&rdquo;, and the implemented checker is &ldquo;a decidable non-transitive underapproximation of the typing judgment&rdquo;. The ramified theory had problems of its own. It did not have these.</p>
+<p><strong>Where Russell goes wrong in VIII, in summary.</strong></p>
+<ul>
+<li>&ldquo;A consistent system, Lean&rsquo;s <code>Prop</code> among them, shows the prohibition was stronger than it needed to be.&rdquo; What is known is relative consistency. Even granted consistency, Lean shows that an <em>extensional</em> simple-type system without orders works. It does not show that his intensional prohibition was unneeded on his own terms.</li>
+<li>The history mentions my 1958 system T: &ldquo;Lean&rsquo;s <code>Nat.rec</code> is a relative of that recursor&rdquo;. That is correct. It omits what T was for, an interpretation of intuitionistic arithmetic aimed at its consistency. It also omits T&rsquo;s condition, stated in footnote 5 of 1958 and quoted in the third piece, that executability be evident from the definitions. Lean&rsquo;s well-founded recursion does not meet that condition.</li>
+<li>I checked one detail of the history that looked doubtful and found it correct. Coquand and Paulin&rsquo;s &ldquo;Inductively defined types&rdquo; opens: &ldquo;The aim of this paper is to present an extension of Church&rsquo;s simple type theory &hellip; where we add inductively defined types&rdquo;. They then work in a system like the Calculus of Constructions (ECC). Russell quotes their own phrase accurately.</li>
+</ul>
+<p><strong>What he left out.</strong> The set theory under the types. Carneiro&rsquo;s model of Lean is set-theoretic, and Lean&rsquo;s consistency strength is a large-cardinal statement. My 1938 and 1940 work on the constructible sets (CW II) gave the relative consistency of the axiom of choice with ZF&rsquo;s other axioms. Lean&rsquo;s <code>Classical.choice</code> is in a different form: an operator taking any proof of <code>Nonempty α</code> to an element of α, for every type at once. Lecture VIII should have told students that the types are interpreted in sets and that the axioms of those sets are the real floor.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../my-version-limits-and-search/"><span class="dir">Previous</span><span class="title">My Version III: What a Fixed System Cannot Do, and How One Searches</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../my-version-working-backwards-and-what-was-left-out/"><span class="dir">Next</span><span class="title">My Version V: Working Backwards, and What the Lectures Left Out</span></a>
+  </nav>
+  <p class="lecture-foot">Piece VII of X · 2,611 words · <a href="https://github.com/drewarrowood/godel-lectures/blob/main/2026-12-04-my-version-the-types-under-the-proofs.md">2026-12-04-my-version-the-types-under-the-proofs.md</a></p>
+  <footer class="site-footer">
+    <p>Kurt Gödel · 4 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/godel-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>
