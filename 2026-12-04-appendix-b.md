@@ -32,4 +32,6 @@ Does Russell accept that, on the second edition's definition, "propositional fun
 
 ## Russell's answer
 
+*Note (5 December 2026): this answer is the house likeness of Russell, in our room, paraphrased by me and not quoted. No page by the historical Russell contains these words; the historical record is only that he did not reply in the 1944 volume (Schilpp, p. 741 note).*
+
 Russell granted it. If "function of order n" is meant for every n, he said, the hierarchy is already indexed by the natural numbers, which are exactly what Appendix B set out to define. The best a correct \*89.16 could have done was give induction separately at each fixed order, as a schema seen from outside the system, and that is not arithmetic derived from logic. He added that he did not hold the late manuscript against me: he did not answer in 1944 because he had stopped working on logic and could not have improved the proof.
