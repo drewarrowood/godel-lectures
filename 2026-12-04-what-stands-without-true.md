@@ -19,7 +19,7 @@ So a gap is left standing, between all the instances and the universal sentence.
 
 ## Not a paradox
 
-On 20 April 1972 I wrote to Karl Menger about Wittgenstein's remarks on my theorem (Collected Works V, pp. 132–133). I said he interprets it "as a kind of logical paradox, while in fact it is just the opposite, namely a mathematical theorem within an absolutely uncontroversial part of mathematics (finitary number theory or combinatorics)." The four points above are what I meant.
+On 20 April 1972 I wrote to Karl Menger about Wittgenstein's remarks on my theorem (Collected Works V, pp. 132–133). I said he interprets it "as a kind of logical paradox, while in fact it is just the opposite, namely a mathematical theorem within an absolutely uncontroversial part of mathematics, namely finitary number theory or combinatorics." The four points above are what I meant.
 
 ## What Wittgenstein may rightly demand
 
